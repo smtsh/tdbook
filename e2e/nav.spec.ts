@@ -167,7 +167,7 @@ test.describe('app shell navigation', () => {
     const popupPromise = context.waitForEvent('page');
     await page.getByTestId('nav-feedback-confirm-ok').click();
     const popup = await popupPromise;
-    await expect(popup).toHaveURL(/github\.com\/mengtaoxin\/tdbook\/issues/);
+    await expect(popup).toHaveURL(/github\.com\/smtsh\/tdbook\/issues/);
     await popup.close();
   });
 });
