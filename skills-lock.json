@@ -2,13 +2,13 @@
   "version": 1,
   "skills": {
     "cursor-cloud-best-practices": {
-      "source": "mengtaoxin/agent-kit",
+      "source": "smtsh/agent-kit",
       "sourceType": "github",
       "skillPath": "skills/cursor-cloud-best-practices/SKILL.md",
       "computedHash": "2e89a750d50f2d1fe0a525945add3530a8119728e7f76494f40a8b93c99ad81f"
     },
     "cursor-local-best-practices": {
-      "source": "mengtaoxin/agent-kit",
+      "source": "smtsh/agent-kit",
       "sourceType": "github",
       "skillPath": "skills/cursor-local-best-practices/SKILL.md",
       "computedHash": "d346a41a7292c9cb56e76792e27669eeca9f499e6bed24cd4ab4af50d4ac6928"
@@ -20,19 +20,19 @@
       "computedHash": "a442c82ec3f8cb2d25f33f18bb28c586af3402d7b630bcc38501d7182a1d782d"
     },
     "javascript-typescript-best-practices": {
-      "source": "mengtaoxin/agent-kit",
+      "source": "smtsh/agent-kit",
       "sourceType": "github",
       "skillPath": "skills/javascript-typescript-best-practices/SKILL.md",
       "computedHash": "a5657d4d0469016ac4c9a36e62e97261c3186cea33110eee7fca5b2cd8c2232f"
     },
     "material-design-best-practices": {
-      "source": "mengtaoxin/agent-kit",
+      "source": "smtsh/agent-kit",
       "sourceType": "github",
       "skillPath": "skills/material-design-best-practices/SKILL.md",
       "computedHash": "35169a495a90e231815637e002b7608b99da197395acb48ebc9a16a657ab88ea"
     },
     "react-best-practices": {
-      "source": "mengtaoxin/agent-kit",
+      "source": "smtsh/agent-kit",
       "sourceType": "github",
       "skillPath": "skills/react-best-practices/SKILL.md",
       "computedHash": "c0e194abe4341fcebcf04cfba414b65f802158507ccf6b21f73a08bebf6558b1"
@@ -44,7 +44,7 @@
       "computedHash": "87789a786b96f99ba0680e89345a975106e10e7db1071c7cdc2e76d507c449d6"
     },
     "test-driven-development": {
-      "source": "mengtaoxin/agent-kit",
+      "source": "smtsh/agent-kit",
       "sourceType": "github",
       "skillPath": "skills/test-driven-development/SKILL.md",
       "computedHash": "bb2d349d437ce9d044df182fde40f60411788c8cc8ec749de997675950da99c7"
