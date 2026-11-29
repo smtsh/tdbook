@@ -17,14 +17,14 @@ Workflow: [`.github/workflows/vercel-production.yml`](../.github/workflows/verce
 
 Add these in the repository **Settings → Secrets and variables → Actions** (never commit values).
 
-| Secret              | Purpose                                                                                              |
-| ------------------- | ---------------------------------------------------------------------------------------------------- |
-| `VERCEL_TOKEN`      | Vercel token with deploy access for the linked team/project                                          |
-| `VERCEL_ORG_ID`     | Team ID (`team_gXNHj6GPQC1wd8fKdO0mWaMT` for this project)                                           |
-| `VERCEL_PROJECT_ID` | Project ID (`prj_1mYO876yvUeanikQU5i8StzigtF7` for **tdbook**)                                       |
-| `NODE_AUTH_TOKEN`   | GitHub PAT with `read:packages` for `@mengtaoxin/*` and `@smtsh/*` during `npm ci` in `vercel build` |
+| Secret              | Purpose                                                                          |
+| ------------------- | -------------------------------------------------------------------------------- |
+| `VERCEL_TOKEN`      | Vercel token with deploy access for the linked team/project                      |
+| `VERCEL_ORG_ID`     | Team ID (`team_gXNHj6GPQC1wd8fKdO0mWaMT` for this project)                       |
+| `VERCEL_PROJECT_ID` | Project ID (`prj_1mYO876yvUeanikQU5i8StzigtF7` for **tdbook**)                   |
+| `NODE_AUTH_TOKEN`   | GitHub PAT with `read:packages` for `@smtsh/*` during `npm ci` in `vercel build` |
 
-`NODE_AUTH_TOKEN` is required: [`.npmrc`](../.npmrc) pulls `tdkit` (`@mengtaoxin`) and `@smtsh/oxc-config` from GitHub Packages.
+`NODE_AUTH_TOKEN` is required: [`.npmrc`](../.npmrc) pulls `tdkit` (`@smtsh/tdkit`) and `@smtsh/oxc-config` from GitHub Packages.
 
 You can confirm org/project IDs after `npx vercel link` in `.vercel/project.json` (that folder is gitignored).
 

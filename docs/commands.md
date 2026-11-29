@@ -7,12 +7,12 @@ When to run these while changing code: [change-code-steps.md](change-code-steps.
 ## Setup
 
 ```sh
-export NODE_AUTH_TOKEN=<GitHub PAT with read:packages>   # needed for @mengtaoxin/* and @smtsh/* packages
+export NODE_AUTH_TOKEN=<GitHub PAT with read:packages>   # needed for @smtsh/* packages
 npm install
 npx playwright install chromium                          # needed for verify / e2e
 ```
 
-`.npmrc` routes `@mengtaoxin/*` (`tdkit`) and `@smtsh/*` (`@smtsh/oxc-config`) to GitHub Packages; without the token, `npm install` fails on those packages.
+`.npmrc` routes `@smtsh/*` (`tdkit`, `@smtsh/oxc-config`) to GitHub Packages; without the token, `npm install` fails on those packages.
 
 ## Develop
 
