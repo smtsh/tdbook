@@ -1,7 +1,7 @@
-import type { BookRecord, BookType } from './bookTypes';
-import { epubAdapter } from './epubFormat';
-import type { FormatAdapter, PageContent } from './formatAdapter';
-import { pdfAdapter } from './pdfFormat';
+import type { BookRecord, BookType } from "./bookTypes";
+import { epubAdapter } from "./epubFormat";
+import type { FormatAdapter, PageContent } from "./formatAdapter";
+import { pdfAdapter } from "./pdfFormat";
 
 export const formatAdapters = {
   epub: epubAdapter,
@@ -23,8 +23,8 @@ export async function getBookPage(
   book: BookRecord,
   pageIndex: number,
 ): Promise<PageContent | null> {
-  if (book.type === 'epub') return epubAdapter.getPage(book, pageIndex);
+  if (book.type === "epub") return epubAdapter.getPage(book, pageIndex);
   return pdfAdapter.getPage(book, pageIndex);
 }
 
-export type { FormatAdapter, FormatSnapshot, PageContent } from './formatAdapter';
+export type { FormatAdapter, FormatSnapshot, PageContent } from "./formatAdapter";

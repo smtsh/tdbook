@@ -1,12 +1,12 @@
-import List from '@mui/material/List';
-import Menu from '@mui/material/Menu';
-import { useTranslation } from 'react-i18next';
-import { useReaderBookmarks } from '@/hooks/useReaderBookmarks';
-import { useLocaleStore } from '@/stores/localeStore';
-import { bookmarkRows } from './BookmarkRows';
-import type { ReaderBookmarksProps } from './readerBookmarksTypes';
+import List from "@mui/material/List";
+import Menu from "@mui/material/Menu";
+import { useTranslation } from "react-i18next";
+import { useReaderBookmarks } from "@/hooks/useReaderBookmarks";
+import { useLocaleStore } from "@/stores/localeStore";
+import { bookmarkRows } from "./BookmarkRows";
+import type { ReaderBookmarksProps } from "./readerBookmarksTypes";
 
-export type { BookmarkNoticeType } from './readerBookmarksTypes';
+export type { BookmarkNoticeType } from "./readerBookmarksTypes";
 
 export function ReaderBookmarksMenu({
   anchorEl,

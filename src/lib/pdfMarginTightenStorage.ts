@@ -2,14 +2,14 @@ import {
   clampPdfMarginTighten,
   isPdfMarginTightenValue,
   PDF_MARGIN_TIGHTEN_DEFAULT,
-} from '@/lib/pdfMarginTighten';
+} from "@/lib/pdfMarginTighten";
 
-export const PDF_MARGIN_TIGHTEN_STORAGE_KEY = 'books.pdfMarginTighten';
+export const PDF_MARGIN_TIGHTEN_STORAGE_KEY = "books.pdfMarginTighten";
 
 export type PdfMarginTightenByBookId = Record<string, number>;
 
 function sanitizeByBookId(value: unknown): PdfMarginTightenByBookId {
-  if (!value || typeof value !== 'object' || Array.isArray(value)) return {};
+  if (!value || typeof value !== "object" || Array.isArray(value)) return {};
   const next: PdfMarginTightenByBookId = {};
   for (const [bookId, tighten] of Object.entries(value as Record<string, unknown>)) {
     if (bookId.length === 0) continue;
@@ -37,7 +37,7 @@ export function storePdfMarginTightenByBookId(byBookId: PdfMarginTightenByBookId
   try {
     localStorage.setItem(PDF_MARGIN_TIGHTEN_STORAGE_KEY, JSON.stringify({ byBookId }));
   } catch {
-    throw new Error('errors.localStorageWrite');
+    throw new Error("errors.localStorageWrite");
   }
 }
 

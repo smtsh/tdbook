@@ -1,8 +1,8 @@
-import type { AppLocale } from '@/lib/locale';
-import { getStoredLocale } from '@/lib/locale';
+import type { AppLocale } from "@/lib/locale";
+import { getStoredLocale } from "@/lib/locale";
 
-export const SPA_UPDATE_NOTICE_URL = 'https://spa-update-notice.smt.sh/update-required.js';
-export const SPA_UPDATE_APP_NAME = 'tdbook';
+export const SPA_UPDATE_NOTICE_URL = "https://spa-update-notice.smt.sh/update-required.js";
+export const SPA_UPDATE_APP_NAME = "tdbook";
 
 export type SpaUpdateNoticeOptions = {
   lang?: AppLocale;
@@ -31,7 +31,7 @@ let scriptLoadPromise: Promise<void> | null = null;
 function resolveOptions(options: SpaUpdateNoticeOptions = {}): SpaUpdateNoticeOptions {
   return {
     appName: SPA_UPDATE_APP_NAME,
-    container: '#root',
+    container: "#root",
     lang: getStoredLocale(),
     ...options,
   };
@@ -41,7 +41,7 @@ function ensureSpaUpdateNotice(): Promise<void> {
   if (window.SpaUpdateNotice) return Promise.resolve();
   if (!scriptLoadPromise) {
     scriptLoadPromise = new Promise<void>((resolve) => {
-      const script = document.createElement('script');
+      const script = document.createElement("script");
       script.src = SPA_UPDATE_NOTICE_URL;
       script.async = true;
       script.onload = () => resolve();

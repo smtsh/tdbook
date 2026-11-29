@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it } from "vitest";
 import {
   clampPdfMarginTighten,
   croppedPdfViewBox,
@@ -6,10 +6,10 @@ import {
   PDF_MARGIN_TIGHTEN_MAX,
   PDF_MARGIN_TIGHTEN_MIN,
   pdfMarginTightenLayout,
-} from '@/lib/pdfMarginTighten';
+} from "@/lib/pdfMarginTighten";
 
-describe('pdfMarginTighten', () => {
-  it('clamps to the allowed range and defaults non-finite values', () => {
+describe("pdfMarginTighten", () => {
+  it("clamps to the allowed range and defaults non-finite values", () => {
     expect(clampPdfMarginTighten(PDF_MARGIN_TIGHTEN_DEFAULT)).toBe(0);
     expect(clampPdfMarginTighten(-0.5)).toBe(PDF_MARGIN_TIGHTEN_MIN);
     expect(clampPdfMarginTighten(0.5)).toBe(PDF_MARGIN_TIGHTEN_MAX);
@@ -17,15 +17,15 @@ describe('pdfMarginTighten', () => {
     expect(clampPdfMarginTighten(0.123)).toBeCloseTo(0.12, 5);
   });
 
-  it('leaves the view box unchanged when tighten is 0', () => {
+  it("leaves the view box unchanged when tighten is 0", () => {
     expect(croppedPdfViewBox([0, 0, 100, 200], 0)).toEqual([0, 0, 100, 200]);
   });
 
-  it('crops equal left and right insets and keeps height', () => {
+  it("crops equal left and right insets and keeps height", () => {
     expect(croppedPdfViewBox([10, 20, 110, 220], 0.1)).toEqual([20, 20, 100, 220]);
   });
 
-  it('scales so the cropped width fills cssWidth with equal side insets', () => {
+  it("scales so the cropped width fills cssWidth with equal side insets", () => {
     const pageWidth = 100;
     const cssWidth = 800;
     expect(pdfMarginTightenLayout(pageWidth, cssWidth, 0)).toEqual({

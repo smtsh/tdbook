@@ -5,17 +5,17 @@ import {
   TextLayer,
   type PDFDocumentProxy,
   type RenderTask,
-} from 'pdfjs-dist';
+} from "pdfjs-dist";
 // oxlint-disable-next-line import/default -- Vite `?url` imports are typed by vite/client, not the module.
-import pdfWorker from 'pdfjs-dist/build/pdf.worker.min.mjs?url';
-import { pdfMarginTightenLayout } from '@/lib/pdfMarginTighten';
-import { commitPdfRenderBuffer, createPdfRenderBuffer } from '@/lib/pdfRenderBuffer';
+import pdfWorker from "pdfjs-dist/build/pdf.worker.min.mjs?url";
+import { pdfMarginTightenLayout } from "@/lib/pdfMarginTighten";
+import { commitPdfRenderBuffer, createPdfRenderBuffer } from "@/lib/pdfRenderBuffer";
 
 GlobalWorkerOptions.workerSrc = pdfWorker;
 
 const documents = new Map<string, Promise<PDFDocumentProxy>>();
 
-function pdfAssetUrl(kind: 'cmaps' | 'standard_fonts' | 'wasm' | 'iccs') {
+function pdfAssetUrl(kind: "cmaps" | "standard_fonts" | "wasm" | "iccs") {
   return `/pdfjs/${kind}/`;
 }
 
@@ -24,11 +24,11 @@ export function loadPdfDocument(url: string): Promise<PDFDocumentProxy> {
   if (!pending) {
     pending = getDocument({
       url,
-      cMapUrl: pdfAssetUrl('cmaps'),
+      cMapUrl: pdfAssetUrl("cmaps"),
       cMapPacked: true,
-      standardFontDataUrl: pdfAssetUrl('standard_fonts'),
-      wasmUrl: pdfAssetUrl('wasm'),
-      iccUrl: pdfAssetUrl('iccs'),
+      standardFontDataUrl: pdfAssetUrl("standard_fonts"),
+      wasmUrl: pdfAssetUrl("wasm"),
+      iccUrl: pdfAssetUrl("iccs"),
     }).promise;
     documents.set(url, pending);
     pending.catch(() => {
@@ -50,13 +50,13 @@ export async function renderPdfCover(
   const unscaled = page.getViewport({ scale: 1 });
   const scale = targetHeight / unscaled.height;
   const viewport = page.getViewport({ scale });
-  const canvas = document.createElement('canvas');
+  const canvas = document.createElement("canvas");
   canvas.width = Math.max(1, Math.floor(viewport.width));
   canvas.height = Math.max(1, Math.floor(viewport.height));
-  const context = canvas.getContext('2d');
+  const context = canvas.getContext("2d");
   if (!context) return null;
   await page.render({ canvas, canvasContext: context, viewport }).promise;
-  return canvas.toDataURL('image/jpeg', 0.82);
+  return canvas.toDataURL("image/jpeg", 0.82);
 }
 
 export type PdfPageTarget = {
@@ -76,7 +76,7 @@ export type PdfPageRender = {
 function isCancelled(error: unknown) {
   return (
     error instanceof RenderingCancelledException ||
-    (error instanceof Error && error.name === 'RenderingCancelledException')
+    (error instanceof Error && error.name === "RenderingCancelledException")
   );
 }
 
@@ -108,8 +108,8 @@ export function renderPdfPage(
 
     // Paint offscreen so the previous page stays visible until this one is ready.
     const buffer = createPdfRenderBuffer(pixelWidth, pixelHeight);
-    const bufferContext = buffer.getContext('2d');
-    if (!bufferContext) throw new Error('errors.canvasCreateFailed');
+    const bufferContext = buffer.getContext("2d");
+    if (!bufferContext) throw new Error("errors.canvasCreateFailed");
 
     const transform = outputScale === 1 ? undefined : [outputScale, 0, 0, outputScale, 0, 0];
 
@@ -127,9 +127,9 @@ export function renderPdfPage(
     const pageEl = target.pageEl;
     pageEl.style.width = `${cssWidth}px`;
     pageEl.style.height = `${cssHeight}px`;
-    pageEl.style.transform = insetCss > 0 ? `translateX(${-Math.floor(insetCss)}px)` : '';
-    pageEl.style.setProperty('--scale-factor', String(scale));
-    pageEl.style.setProperty('--user-unit', String(page.userUnit || 1));
+    pageEl.style.transform = insetCss > 0 ? `translateX(${-Math.floor(insetCss)}px)` : "";
+    pageEl.style.setProperty("--scale-factor", String(scale));
+    pageEl.style.setProperty("--user-unit", String(page.userUnit || 1));
 
     target.textLayerEl.replaceChildren();
     textLayer = new TextLayer({

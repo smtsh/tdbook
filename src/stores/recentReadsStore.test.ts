@@ -1,8 +1,8 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { loadRecentReads } from '@/lib/recentReadStorage';
-import { useRecentReadsStore } from '@/stores/recentReadsStore';
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { loadRecentReads } from "@/lib/recentReadStorage";
+import { useRecentReadsStore } from "@/stores/recentReadsStore";
 
-describe('recentReadsStore', () => {
+describe("recentReadsStore", () => {
   beforeEach(() => {
     localStorage.clear();
     useRecentReadsStore.setState({ recentReads: [] });
@@ -12,20 +12,20 @@ describe('recentReadsStore', () => {
     vi.restoreAllMocks();
   });
 
-  it('persists a touch into localStorage', () => {
-    useRecentReadsStore.getState().touch('sample-epub');
+  it("persists a touch into localStorage", () => {
+    useRecentReadsStore.getState().touch("sample-epub");
     const [saved] = useRecentReadsStore.getState().recentReads;
-    expect(saved?.bookId).toBe('sample-epub');
+    expect(saved?.bookId).toBe("sample-epub");
     expect(loadRecentReads()).toEqual([saved]);
   });
 
-  it('keeps state unchanged when the write fails', () => {
-    vi.spyOn(localStorage, 'setItem').mockImplementation(() => {
-      throw new Error('quota');
+  it("keeps state unchanged when the write fails", () => {
+    vi.spyOn(localStorage, "setItem").mockImplementation(() => {
+      throw new Error("quota");
     });
 
-    expect(() => useRecentReadsStore.getState().touch('sample-epub')).toThrow(
-      'errors.localStorageWrite',
+    expect(() => useRecentReadsStore.getState().touch("sample-epub")).toThrow(
+      "errors.localStorageWrite",
     );
     expect(useRecentReadsStore.getState().recentReads).toEqual([]);
   });

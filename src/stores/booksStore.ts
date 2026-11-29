@@ -1,7 +1,7 @@
-import { create } from 'zustand';
-import { listBooks } from '@/lib/bookService';
-import type { BookListItem } from '@/lib/bookTypes';
-import { invalidateBookConfigsCache, revalidateBookConfigs } from '@/lib/catalog';
+import { create } from "zustand";
+import { listBooks } from "@/lib/bookService";
+import type { BookListItem } from "@/lib/bookTypes";
+import { invalidateBookConfigsCache, revalidateBookConfigs } from "@/lib/catalog";
 
 type BooksState = {
   books: BookListItem[];

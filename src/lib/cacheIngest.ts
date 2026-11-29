@@ -1,14 +1,14 @@
-import { putMeta, type BookCacheMeta } from './cacheStore';
-import type { FormatAdapter, FormatSnapshot } from './formatAdapter';
+import { putMeta, type BookCacheMeta } from "./cacheStore";
+import type { FormatAdapter, FormatSnapshot } from "./formatAdapter";
 
 export type CacheProgress = {
-  phase: 'download' | 'extract' | 'done';
+  phase: "download" | "extract" | "done";
   loaded: number;
   total: number | null;
 };
 
 /** The part of a format adapter the download pipeline needs. */
-export type CacheableFormat = Pick<FormatAdapter, 'type' | 'ingest' | 'snapshot'>;
+export type CacheableFormat = Pick<FormatAdapter, "type" | "ingest" | "snapshot">;
 
 async function fetchAsBlob(
   sourceUrl: string,
@@ -21,12 +21,12 @@ async function fetchAsBlob(
     throw new Error(`errors.downloadFailed:${response.status}`);
   }
 
-  const totalHeader = response.headers.get('Content-Length');
+  const totalHeader = response.headers.get("Content-Length");
   const total = totalHeader ? Number.parseInt(totalHeader, 10) : null;
   const body = response.body;
   if (!body || total == null || !Number.isFinite(total)) {
     const blob = await response.blob();
-    onProgress({ phase: 'download', loaded: blob.size, total: blob.size });
+    onProgress({ phase: "download", loaded: blob.size, total: blob.size });
     return blob;
   }
 
@@ -40,7 +40,7 @@ async function fetchAsBlob(
     if (value) {
       chunks.push(value);
       loaded += value.byteLength;
-      onProgress({ phase: 'download', loaded, total });
+      onProgress({ phase: "download", loaded, total });
     }
   }
 
@@ -51,7 +51,7 @@ async function fetchAsBlob(
     offset += chunk.byteLength;
   }
   return new Blob([merged], {
-    type: response.headers.get('Content-Type') ?? 'application/octet-stream',
+    type: response.headers.get("Content-Type") ?? "application/octet-stream",
   });
 }
 
@@ -86,11 +86,11 @@ export async function downloadAndStore(
     sourceUrl,
     type: format.type,
     id: catalogId,
-    status: 'ready',
+    status: "ready",
     downloadedAt: Date.now(),
     pageCount: snap?.pageCount,
     coverPath: snap ? snap.coverPath : undefined,
   };
   await putMeta(meta);
-  onProgress({ phase: 'done', loaded: 1, total: 1 });
+  onProgress({ phase: "done", loaded: 1, total: 1 });
 }

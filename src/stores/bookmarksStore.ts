@@ -1,12 +1,12 @@
-import { create } from 'zustand';
+import { create } from "zustand";
 import {
   addBookmark,
   type Bookmark,
   removeBookmark,
   renameBookmark,
   updateBookmark,
-} from '@/lib/bookmarks';
-import { loadBookmarks, storeBookmarks } from '@/lib/bookmarkStorage';
+} from "@/lib/bookmarks";
+import { loadBookmarks, storeBookmarks } from "@/lib/bookmarkStorage";
 
 type BookmarksState = {
   bookmarks: Bookmark[];

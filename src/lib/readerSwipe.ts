@@ -1,4 +1,4 @@
-export type ReaderSwipeDirection = 'prev' | 'next';
+export type ReaderSwipeDirection = "prev" | "next";
 
 const DEFAULT_THRESHOLD = 50;
 
@@ -12,5 +12,5 @@ export function decideReaderSwipe(input: {
   const absDy = Math.abs(input.dy);
   if (absDx < threshold) return null;
   if (absDx <= absDy) return null;
-  return input.dx < 0 ? 'next' : 'prev';
+  return input.dx < 0 ? "next" : "prev";
 }

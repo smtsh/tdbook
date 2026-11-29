@@ -1,8 +1,8 @@
-import Paper from '@mui/material/Paper';
-import { useEffect, useRef } from 'react';
-import { getPdfMarginTightenForBook } from '@/lib/pdfMarginTightenStorage';
-import { loadPdfDocument, renderPdfPage, type PdfPageRender } from '@/lib/pdfReader';
-import { usePdfMarginTightenStore } from '@/stores/pdfMarginTightenStore';
+import Paper from "@mui/material/Paper";
+import { useEffect, useRef } from "react";
+import { getPdfMarginTightenForBook } from "@/lib/pdfMarginTightenStorage";
+import { loadPdfDocument, renderPdfPage, type PdfPageRender } from "@/lib/pdfReader";
+import { usePdfMarginTightenStore } from "@/stores/pdfMarginTightenStore";
 
 type PdfReaderPaneProps = {
   bookId: string;
@@ -101,7 +101,7 @@ export function PdfReaderPane({ bookId, pdfUrl, pageNumber, onReady }: PdfReader
   }, [pdfUrl, pageNumber, tighten]);
 
   return (
-    <Paper elevation={3} sx={{ mx: 'auto', maxWidth: 900, borderRadius: 1, overflow: 'hidden' }}>
+    <Paper elevation={3} sx={{ mx: "auto", maxWidth: 900, borderRadius: 1, overflow: "hidden" }}>
       <div ref={hostRef} className="pdf-host" data-testid="pdf-host">
         <div ref={pageRef} className="pdf-page">
           <canvas ref={canvasRef} />

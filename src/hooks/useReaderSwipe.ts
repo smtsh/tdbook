@@ -1,7 +1,7 @@
-import { useRef, type PointerEvent as ReactPointerEvent } from 'react';
-import { decideReaderSwipe, type ReaderSwipeDirection } from '@/lib/readerSwipe';
+import { useRef, type PointerEvent as ReactPointerEvent } from "react";
+import { decideReaderSwipe, type ReaderSwipeDirection } from "@/lib/readerSwipe";
 
-const INTERACTIVE_TAGS = new Set(['A', 'BUTTON', 'INPUT', 'TEXTAREA', 'SELECT', 'LABEL']);
+const INTERACTIVE_TAGS = new Set(["A", "BUTTON", "INPUT", "TEXTAREA", "SELECT", "LABEL"]);
 
 function isInteractiveTarget(event: PointerEvent): boolean {
   for (const node of event.composedPath()) {
@@ -22,7 +22,7 @@ export function useReaderSwipe(options: { onSwipe: (direction: ReaderSwipeDirect
   onSwipeRef.current = options.onSwipe;
 
   function onPointerDown(event: ReactPointerEvent<HTMLElement>) {
-    if (event.pointerType !== 'touch' || !event.isPrimary) return;
+    if (event.pointerType !== "touch" || !event.isPrimary) return;
     if (isInteractiveTarget(event.nativeEvent)) return;
     startRef.current = {
       x: event.clientX,
@@ -35,7 +35,7 @@ export function useReaderSwipe(options: { onSwipe: (direction: ReaderSwipeDirect
     const start = startRef.current;
     if (!start || start.id !== event.pointerId) return;
     startRef.current = null;
-    if (event.pointerType !== 'touch') return;
+    if (event.pointerType !== "touch") return;
     if (hasTextSelection()) return;
     const direction = decideReaderSwipe({
       dx: event.clientX - start.x,
@@ -55,8 +55,8 @@ export function useReaderSwipe(options: { onSwipe: (direction: ReaderSwipeDirect
       onPointerDown,
       onPointerUp,
       onPointerCancel,
-      style: { touchAction: 'pan-y' as const },
-      'data-testid': 'reader-swipe-host',
+      style: { touchAction: "pan-y" as const },
+      "data-testid": "reader-swipe-host",
     },
   };
 }

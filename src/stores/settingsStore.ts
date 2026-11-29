@@ -1,6 +1,6 @@
-import { create } from 'zustand';
-import { getStoredConfigsUrl, setConfigsUrl as persistConfigsUrl } from '@/lib/settings';
-import { invalidateCatalog } from './booksStore';
+import { create } from "zustand";
+import { getStoredConfigsUrl, setConfigsUrl as persistConfigsUrl } from "@/lib/settings";
+import { invalidateCatalog } from "./booksStore";
 
 type SettingsState = {
   configsUrl: string;
@@ -20,8 +20,8 @@ export const useSettingsStore = create<SettingsState>((set) => ({
     invalidateCatalog();
   },
   restoreDefault: () => {
-    persistConfigsUrl('');
-    set({ configsUrl: '' });
+    persistConfigsUrl("");
+    set({ configsUrl: "" });
     invalidateCatalog();
   },
 }));

@@ -13,7 +13,7 @@ export function clampPdfMarginTighten(value: number): number {
 /** True when a stored value is already in range (invalid / out-of-range entries are dropped). */
 export function isPdfMarginTightenValue(value: unknown): value is number {
   return (
-    typeof value === 'number' &&
+    typeof value === "number" &&
     Number.isFinite(value) &&
     value >= PDF_MARGIN_TIGHTEN_MIN &&
     value <= PDF_MARGIN_TIGHTEN_MAX

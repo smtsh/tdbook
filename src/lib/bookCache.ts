@@ -1,8 +1,8 @@
-import { downloadAndStore, type CacheableFormat, type CacheProgress } from './cacheIngest';
-import { clearAllCacheRecords, deleteBookCacheRecords, isBookCached } from './cacheStore';
-import { notifyFormatCacheCleared } from './formats';
+import { downloadAndStore, type CacheableFormat, type CacheProgress } from "./cacheIngest";
+import { clearAllCacheRecords, deleteBookCacheRecords, isBookCached } from "./cacheStore";
+import { notifyFormatCacheCleared } from "./formats";
 
-export const CACHE_CLEARED_ERROR = 'errors.cacheCleared';
+export const CACHE_CLEARED_ERROR = "errors.cacheCleared";
 
 type ProgressListener = (progress: CacheProgress) => void;
 
@@ -64,7 +64,7 @@ export async function ensureBookCached(
 ): Promise<void> {
   const { format, onProgress } = options;
   if (await isBookCached(sourceUrl)) {
-    onProgress?.({ phase: 'done', loaded: 1, total: 1 });
+    onProgress?.({ phase: "done", loaded: 1, total: 1 });
     return;
   }
 

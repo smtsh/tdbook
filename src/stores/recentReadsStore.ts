@@ -1,6 +1,6 @@
-import { create } from 'zustand';
-import { touchRecentRead, type RecentRead } from '@/lib/recentReads';
-import { loadRecentReads, storeRecentReads } from '@/lib/recentReadStorage';
+import { create } from "zustand";
+import { touchRecentRead, type RecentRead } from "@/lib/recentReads";
+import { loadRecentReads, storeRecentReads } from "@/lib/recentReadStorage";
 
 type RecentReadsState = {
   recentReads: RecentRead[];

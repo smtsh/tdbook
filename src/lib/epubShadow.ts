@@ -1,5 +1,5 @@
-import { scrollEpubAnchor } from './epubAnchor';
-import type { RewrittenPage } from './rewriteHtml';
+import { scrollEpubAnchor } from "./epubAnchor";
+import type { RewrittenPage } from "./rewriteHtml";
 
 /**
  * Defaults that override host/theme inheritance (Vuetify font, UI `lang`, etc.).
@@ -49,30 +49,30 @@ a {
 `;
 
 export function attachEpubShadow(host: HTMLElement): ShadowRoot {
-  return host.shadowRoot ?? host.attachShadow({ mode: 'open' });
+  return host.shadowRoot ?? host.attachShadow({ mode: "open" });
 }
 
 export function clearEpubShadow(shadow: ShadowRoot | null | undefined) {
-  if (shadow) shadow.innerHTML = '';
+  if (shadow) shadow.innerHTML = "";
 }
 
 /** Render EPUB HTML + CSS inside a shadow root so book styles stay isolated. */
 export function renderEpubShadow(shadow: ShadowRoot, page: RewrittenPage, host?: HTMLElement) {
-  shadow.innerHTML = '';
+  shadow.innerHTML = "";
 
-  const base = document.createElement('style');
+  const base = document.createElement("style");
   base.textContent = BASE_CSS;
   shadow.appendChild(base);
 
   for (const href of page.stylesheetUrls) {
-    const link = document.createElement('link');
-    link.rel = 'stylesheet';
+    const link = document.createElement("link");
+    link.rel = "stylesheet";
     link.href = href;
     shadow.appendChild(link);
   }
 
   for (const css of page.inlineStyles) {
-    const style = document.createElement('style');
+    const style = document.createElement("style");
     style.textContent = css;
     shadow.appendChild(style);
   }
@@ -81,7 +81,7 @@ export function renderEpubShadow(shadow: ShadowRoot, page: RewrittenPage, host?:
   if (host) host.lang = page.lang;
 
   // Fake <body> so EPUB rules targeting `body` still apply inside the shadow tree.
-  const body = document.createElement('body');
+  const body = document.createElement("body");
   body.lang = page.lang;
   if (page.bodyClass) body.className = page.bodyClass;
   body.innerHTML = page.html;

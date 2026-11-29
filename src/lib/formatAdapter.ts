@@ -1,15 +1,15 @@
-import type { CacheProgress } from './cacheIngest';
-import type { BookRecord } from './bookTypes';
-import type { BookConfig } from './catalog';
-import type { RewrittenPage } from './rewriteHtml';
+import type { CacheProgress } from "./cacheIngest";
+import type { BookRecord } from "./bookTypes";
+import type { BookConfig } from "./catalog";
+import type { RewrittenPage } from "./rewriteHtml";
 
 export type EpubPageContent = {
-  type: 'epub';
+  type: "epub";
   rewritten: RewrittenPage;
 };
 
 export type PdfPageContent = {
-  type: 'pdf';
+  type: "pdf";
   pageNumber: number;
   pdfUrl: string;
 };
@@ -31,7 +31,7 @@ export type FormatAdapter<
   TBook extends BookRecord = BookRecord,
   TPage extends PageContent = PageContent,
 > = {
-  readonly type: TBook['type'];
+  readonly type: TBook["type"];
   ingest(
     sourceUrl: string,
     blob: Blob,

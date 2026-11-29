@@ -1,6 +1,6 @@
-import type { TFunction } from 'i18next';
-import { type RefObject, useLayoutEffect, useRef, useState } from 'react';
-import { shouldCollapseNav, toolbarNavAvailableWidth } from '@/lib/navLayout';
+import type { TFunction } from "i18next";
+import { type RefObject, useLayoutEffect, useRef, useState } from "react";
+import { shouldCollapseNav, toolbarNavAvailableWidth } from "@/lib/navLayout";
 
 export function useCompactNav({
   locale,
@@ -46,7 +46,7 @@ export function useCompactNav({
     }
 
     updateCompactNav();
-    if (typeof ResizeObserver === 'undefined') return;
+    if (typeof ResizeObserver === "undefined") return;
 
     const observer = new ResizeObserver(() => {
       updateCompactNav();

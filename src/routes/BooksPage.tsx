@@ -1,20 +1,20 @@
-import MenuBookOutlinedIcon from '@mui/icons-material/MenuBookOutlined';
-import Alert from '@mui/material/Alert';
-import Box from '@mui/material/Box';
-import Chip from '@mui/material/Chip';
-import CircularProgress from '@mui/material/CircularProgress';
-import Container from '@mui/material/Container';
-import Grid from '@mui/material/Grid';
-import Typography from '@mui/material/Typography';
-import { useNavigate } from '@tanstack/react-router';
-import { useEffect } from 'react';
-import { useTranslation } from 'react-i18next';
-import type { BookListItem } from '@/lib/bookTypes';
-import { recentReadIds } from '@/lib/recentReads';
-import { useBooksStore } from '@/stores/booksStore';
-import { useRecentReadsStore } from '@/stores/recentReadsStore';
+import MenuBookOutlinedIcon from "@mui/icons-material/MenuBookOutlined";
+import Alert from "@mui/material/Alert";
+import Box from "@mui/material/Box";
+import Chip from "@mui/material/Chip";
+import CircularProgress from "@mui/material/CircularProgress";
+import Container from "@mui/material/Container";
+import Grid from "@mui/material/Grid";
+import Typography from "@mui/material/Typography";
+import { useNavigate } from "@tanstack/react-router";
+import { useEffect } from "react";
+import { useTranslation } from "react-i18next";
+import type { BookListItem } from "@/lib/bookTypes";
+import { recentReadIds } from "@/lib/recentReads";
+import { useBooksStore } from "@/stores/booksStore";
+import { useRecentReadsStore } from "@/stores/recentReadsStore";
 
-const COVER_ASPECT_RATIO = '5 / 7';
+const COVER_ASPECT_RATIO = "5 / 7";
 
 export function BooksPage() {
   const { t } = useTranslation();
@@ -36,19 +36,19 @@ export function BooksPage() {
 
     // Re-check configs.json when the network returns or the tab is revisited.
     const reload = () => {
-      if (document.visibilityState === 'visible') void load();
+      if (document.visibilityState === "visible") void load();
     };
-    window.addEventListener('online', reload);
-    document.addEventListener('visibilitychange', reload);
+    window.addEventListener("online", reload);
+    document.addEventListener("visibilitychange", reload);
     return () => {
-      window.removeEventListener('online', reload);
-      document.removeEventListener('visibilitychange', reload);
+      window.removeEventListener("online", reload);
+      document.removeEventListener("visibilitychange", reload);
     };
   }, [load]);
 
   function goToBook(book: BookListItem) {
     void navigate({
-      to: '/book/$id',
+      to: "/book/$id",
       params: { id: book.id },
       search: { page: 1 },
     });
@@ -57,7 +57,7 @@ export function BooksPage() {
   return (
     <Box
       sx={{
-        minHeight: '100%',
+        minHeight: "100%",
         background: (theme) =>
           `radial-gradient(ellipse 80% 50% at 50% -10%, ${theme.palette.primary.main}0F, transparent 55%), ${theme.palette.background.default}`,
       }}
@@ -65,37 +65,37 @@ export function BooksPage() {
       <Container maxWidth="lg" sx={{ py: 5 }}>
         {!loading && books.length > 0 ? (
           <Typography variant="body1" color="text.secondary" sx={{ mb: 4 }}>
-            {t('books.count', { n: books.length })}
+            {t("books.count", { n: books.length })}
           </Typography>
         ) : null}
 
         {loading ? (
-          <Box sx={{ display: 'flex', justifyContent: 'center', py: 8 }}>
+          <Box sx={{ display: "flex", justifyContent: "center", py: 8 }}>
             <CircularProgress size={40} />
           </Box>
         ) : (
           <>
             {error ? (
               <Alert severity="error" sx={{ mb: 2 }}>
-                {t('books.loadFailed')}
+                {t("books.loadFailed")}
               </Alert>
             ) : null}
             {duplicateIds.map((id) => (
               <Alert key={id} severity="error" sx={{ mb: 2 }}>
-                {t('books.duplicateId', { id })}
+                {t("books.duplicateId", { id })}
               </Alert>
             ))}
 
             {books.length === 0 ? (
               <Typography variant="body1" color="text.secondary" align="center" sx={{ py: 8 }}>
-                {t('books.empty')}
+                {t("books.empty")}
               </Typography>
             ) : (
               <>
                 {recentBooks.length > 0 ? (
                   <Box sx={{ mb: 4 }} data-testid="recent-reads">
                     <Typography variant="subtitle1" component="h2" sx={{ fontWeight: 500, mb: 2 }}>
-                      {t('books.recent')}
+                      {t("books.recent")}
                     </Typography>
                     <BookGrid books={recentBooks} onOpen={goToBook} t={t} />
                   </Box>
@@ -110,7 +110,7 @@ export function BooksPage() {
   );
 }
 
-type Translate = ReturnType<typeof useTranslation>['t'];
+type Translate = ReturnType<typeof useTranslation>["t"];
 
 function BookGrid({
   books,
@@ -131,16 +131,16 @@ function BookGrid({
             tabIndex={0}
             onClick={() => onOpen(book)}
             onKeyDown={(event) => {
-              if (event.key === 'Enter') onOpen(book);
+              if (event.key === "Enter") onOpen(book);
             }}
             sx={{
-              width: '100%',
-              cursor: 'pointer',
+              width: "100%",
+              cursor: "pointer",
               borderRadius: 1.5,
-              outline: 'none',
-              transition: 'transform 180ms cubic-bezier(0.2, 0, 0, 1)',
-              '&:hover': { transform: 'translateY(-2px)' },
-              '&:focus-visible .book-cover': {
+              outline: "none",
+              transition: "transform 180ms cubic-bezier(0.2, 0, 0, 1)",
+              "&:hover": { transform: "translateY(-2px)" },
+              "&:focus-visible .book-cover": {
                 boxShadow: (theme) =>
                   `0 0 0 2px ${theme.palette.background.paper}, 0 0 0 4px ${theme.palette.primary.main}`,
               },
@@ -149,16 +149,16 @@ function BookGrid({
             <Box
               className="book-cover"
               sx={{
-                position: 'relative',
-                width: '100%',
+                position: "relative",
+                width: "100%",
                 aspectRatio: COVER_ASPECT_RATIO,
                 borderRadius: 1.5,
-                overflow: 'hidden',
-                bgcolor: 'action.hover',
+                overflow: "hidden",
+                bgcolor: "action.hover",
                 boxShadow: (theme) =>
                   `0 1px 2px ${theme.palette.common.black}0F, 0 4px 12px ${theme.palette.common.black}0F`,
-                transition: 'box-shadow 180ms cubic-bezier(0.2, 0, 0, 1)',
-                '.MuiBox-root:hover > &': {
+                transition: "box-shadow 180ms cubic-bezier(0.2, 0, 0, 1)",
+                ".MuiBox-root:hover > &": {
                   boxShadow: (theme) =>
                     `0 2px 4px ${theme.palette.common.black}14, 0 8px 24px ${theme.palette.common.black}1A`,
                 },
@@ -170,25 +170,25 @@ function BookGrid({
                   src={book.coverUrl}
                   alt={book.title}
                   sx={{
-                    width: '100%',
-                    height: '100%',
-                    objectFit: 'cover',
-                    display: 'block',
+                    width: "100%",
+                    height: "100%",
+                    objectFit: "cover",
+                    display: "block",
                   }}
                 />
               ) : (
                 <Box
                   sx={{
-                    position: 'absolute',
+                    position: "absolute",
                     inset: 0,
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
                     background: (theme) =>
                       `linear-gradient(160deg, ${theme.palette.primary.main}14 0%, ${theme.palette.action.hover} 100%)`,
                   }}
                 >
-                  <MenuBookOutlinedIcon sx={{ fontSize: 36, color: 'text.disabled' }} />
+                  <MenuBookOutlinedIcon sx={{ fontSize: 36, color: "text.disabled" }} />
                 </Box>
               )}
             </Box>
@@ -198,8 +198,8 @@ function BookGrid({
                 pt: 1.5,
                 pb: 0.5,
                 px: 0.5,
-                display: 'flex',
-                flexDirection: 'column',
+                display: "flex",
+                flexDirection: "column",
                 gap: 0.5,
               }}
             >
@@ -207,13 +207,13 @@ function BookGrid({
                 variant="subtitle2"
                 component="h2"
                 sx={{
-                  display: '-webkit-box',
-                  WebkitBoxOrient: 'vertical',
+                  display: "-webkit-box",
+                  WebkitBoxOrient: "vertical",
                   WebkitLineClamp: 2,
-                  overflow: 'hidden',
+                  overflow: "hidden",
                   lineHeight: 1.4,
-                  height: '2.8em',
-                  overflowWrap: 'anywhere',
+                  height: "2.8em",
+                  overflowWrap: "anywhere",
                   fontWeight: 500,
                   m: 0,
                 }}
@@ -224,15 +224,15 @@ function BookGrid({
                 variant="body2"
                 color="text.secondary"
                 noWrap
-                sx={{ height: '1.25em', lineHeight: '1.25em' }}
+                sx={{ height: "1.25em", lineHeight: "1.25em" }}
               >
-                {book.author || '\u00A0'}
+                {book.author || "\u00A0"}
               </Typography>
-              <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 0.5 }}>
+              <Box sx={{ display: "flex", flexWrap: "wrap", gap: 0.5 }}>
                 <Chip
                   size="small"
-                  label={book.cached ? t('books.cached') : t('books.notDownloaded')}
-                  color={book.cached ? 'primary' : 'default'}
+                  label={book.cached ? t("books.cached") : t("books.notDownloaded")}
+                  color={book.cached ? "primary" : "default"}
                   variant="outlined"
                 />
                 <Chip

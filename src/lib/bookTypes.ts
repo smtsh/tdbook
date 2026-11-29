@@ -1,4 +1,4 @@
-export type BookType = 'epub' | 'pdf';
+export type BookType = "epub" | "pdf";
 
 export type BookPage = {
   id: string;
@@ -19,7 +19,7 @@ type BookRecordBase = {
 };
 
 export type EpubBookRecord = BookRecordBase & {
-  type: 'epub';
+  type: "epub";
   /** Directory of the OPF within the EPUB package ('' if OPF is at root). */
   opfDir: string;
   stylesheetHrefs: string[];
@@ -27,7 +27,7 @@ export type EpubBookRecord = BookRecordBase & {
 };
 
 export type PdfBookRecord = BookRecordBase & {
-  type: 'pdf';
+  type: "pdf";
   pdfUrl: string;
   pageCount: number;
 };
@@ -45,5 +45,5 @@ export type BookListItem = {
 };
 
 export function bookPageCount(book: BookRecord): number {
-  return book.type === 'epub' ? book.pages.length : book.pageCount;
+  return book.type === "epub" ? book.pages.length : book.pageCount;
 }

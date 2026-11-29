@@ -1,14 +1,14 @@
-import { useEffect, useState } from 'react';
-import Box from '@mui/material/Box';
-import Button from '@mui/material/Button';
-import Container from '@mui/material/Container';
-import Dialog from '@mui/material/Dialog';
-import DialogActions from '@mui/material/DialogActions';
-import DialogContent from '@mui/material/DialogContent';
-import DialogTitle from '@mui/material/DialogTitle';
-import Typography from '@mui/material/Typography';
-import { useTranslation } from 'react-i18next';
-import { TdLog, type TdLogRecord } from 'tdkit';
+import { useEffect, useState } from "react";
+import Box from "@mui/material/Box";
+import Button from "@mui/material/Button";
+import Container from "@mui/material/Container";
+import Dialog from "@mui/material/Dialog";
+import DialogActions from "@mui/material/DialogActions";
+import DialogContent from "@mui/material/DialogContent";
+import DialogTitle from "@mui/material/DialogTitle";
+import Typography from "@mui/material/Typography";
+import { useTranslation } from "react-i18next";
+import { TdLog, type TdLogRecord } from "tdkit";
 
 export function LogsPage() {
   const { t } = useTranslation();
@@ -45,9 +45,9 @@ export function LogsPage() {
     <Container maxWidth="md" sx={{ py: 8 }} data-testid="logs-page">
       <Box
         sx={{
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'flex-end',
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "flex-end",
           mb: 2,
           gap: 1.5,
         }}
@@ -60,7 +60,7 @@ export function LogsPage() {
           disabled={logs.length === 0}
           onClick={() => setConfirmClearOpen(true)}
         >
-          {t('logs.clear')}
+          {t("logs.clear")}
         </Button>
       </Box>
 
@@ -70,45 +70,45 @@ export function LogsPage() {
         maxWidth="xs"
         fullWidth
       >
-        <DialogTitle>{t('logs.clear')}</DialogTitle>
-        <DialogContent>{t('logs.clearConfirm')}</DialogContent>
+        <DialogTitle>{t("logs.clear")}</DialogTitle>
+        <DialogContent>{t("logs.clearConfirm")}</DialogContent>
         <DialogActions>
-          <Button onClick={() => setConfirmClearOpen(false)}>{t('settings.cancel')}</Button>
+          <Button onClick={() => setConfirmClearOpen(false)}>{t("settings.cancel")}</Button>
           <Button color="error" variant="outlined" onClick={() => void confirmClearLogs()}>
-            {t('settings.confirm')}
+            {t("settings.confirm")}
           </Button>
         </DialogActions>
       </Dialog>
 
       {logs.length === 0 ? (
         <Typography variant="body2" color="text.secondary">
-          {t('logs.empty')}
+          {t("logs.empty")}
         </Typography>
       ) : (
-        <Box component="ul" sx={{ listStyle: 'none', m: 0, p: 0 }}>
+        <Box component="ul" sx={{ listStyle: "none", m: 0, p: 0 }}>
           {logs.map((entry) => (
             <Box
               component="li"
               key={entry.id}
               data-testid="log-entry"
               sx={{
-                display: 'flex',
-                flexDirection: 'column',
+                display: "flex",
+                flexDirection: "column",
                 gap: 0.5,
                 py: 1.5,
                 borderBottom: 1,
-                borderColor: 'divider',
-                typography: 'body2',
+                borderColor: "divider",
+                typography: "body2",
               }}
             >
               <Box
                 component="time"
                 dateTime={new Date(entry.createdAt).toISOString()}
-                sx={{ color: 'text.secondary', fontVariantNumeric: 'tabular-nums' }}
+                sx={{ color: "text.secondary", fontVariantNumeric: "tabular-nums" }}
               >
                 {formatTime(entry.createdAt)}
               </Box>
-              <Box component="span" sx={{ whiteSpace: 'pre-wrap', wordBreak: 'break-word' }}>
+              <Box component="span" sx={{ whiteSpace: "pre-wrap", wordBreak: "break-word" }}>
                 {entry.message}
               </Box>
             </Box>

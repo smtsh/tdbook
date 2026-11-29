@@ -1,32 +1,32 @@
-import DataObjectOutlinedIcon from '@mui/icons-material/DataObjectOutlined';
-import Box from '@mui/material/Box';
-import Typography from '@mui/material/Typography';
-import { useTranslation } from 'react-i18next';
+import DataObjectOutlinedIcon from "@mui/icons-material/DataObjectOutlined";
+import Box from "@mui/material/Box";
+import Typography from "@mui/material/Typography";
+import { useTranslation } from "react-i18next";
 
-const MONO_FONT = 'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace';
+const MONO_FONT = "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace";
 
 /** Dark code surface palette: text colors keep WCAG AA on `surface`; line numbers are decorative. */
 const CODE = {
-  surface: '#1C2533',
-  header: '#161E2A',
-  divider: 'rgba(255, 255, 255, 0.08)',
-  rowHover: 'rgba(255, 255, 255, 0.04)',
-  text: '#D8E0EC',
-  punct: '#93A1B6',
-  key: '#9CC4FF',
-  string: '#F0C987',
-  elided: '#8291A8',
-  lineNumber: '#5E6C82',
-  note: '#B9C5D6',
+  surface: "#1C2533",
+  header: "#161E2A",
+  divider: "rgba(255, 255, 255, 0.08)",
+  rowHover: "rgba(255, 255, 255, 0.04)",
+  text: "#D8E0EC",
+  punct: "#93A1B6",
+  key: "#9CC4FF",
+  string: "#F0C987",
+  elided: "#8291A8",
+  lineNumber: "#5E6C82",
+  note: "#B9C5D6",
 };
 
-type TokenKind = 'punct' | 'key' | 'string' | 'fold';
+type TokenKind = "punct" | "key" | "string" | "fold";
 type Token = { kind: TokenKind; text: string };
-type FieldTag = 'required' | 'optional';
+type FieldTag = "required" | "optional";
 type SampleLineSpec = { depth: number; tokens: Token[]; noteKey?: string; tag?: FieldTag };
 type SampleLine = SampleLineSpec & { number: number };
 
-const punct = (text: string): Token => ({ kind: 'punct', text });
+const punct = (text: string): Token => ({ kind: "punct", text });
 
 function field(
   name: string,
@@ -37,10 +37,10 @@ function field(
   return {
     depth: 3,
     tokens: [
-      { kind: 'key', text: `"${name}"` },
-      punct(': '),
-      { kind: 'string', text: `"${value}"` },
-      ...(options.last ? [] : [punct(',')]),
+      { kind: "key", text: `"${name}"` },
+      punct(": "),
+      { kind: "string", text: `"${value}"` },
+      ...(options.last ? [] : [punct(",")]),
     ],
     noteKey: `home.sample.notes.${name}`,
     tag,
@@ -48,24 +48,24 @@ function field(
 }
 
 const SAMPLE_LINE_SPECS: SampleLineSpec[] = [
-  { depth: 0, tokens: [punct('{')] },
+  { depth: 0, tokens: [punct("{")] },
   {
     depth: 1,
-    tokens: [{ kind: 'key', text: '"books"' }, punct(': [')],
-    noteKey: 'home.sample.notes.books',
-    tag: 'required',
+    tokens: [{ kind: "key", text: '"books"' }, punct(": [")],
+    noteKey: "home.sample.notes.books",
+    tag: "required",
   },
-  { depth: 2, tokens: [punct('{')] },
-  field('id', 'alice-in-wonderland', 'required'),
-  field('title', 'Alice in Wonderland', 'required'),
-  field('author', 'Lewis Carroll', 'optional'),
-  field('type', 'epub', 'optional'),
-  field('url', 'https://…/alice.epub', 'required'),
-  field('hover', 'https://…/alice.jpg', 'optional', { last: true }),
-  { depth: 2, tokens: [punct('},')] },
-  { depth: 2, tokens: [{ kind: 'fold', text: '{ … }' }], noteKey: 'home.sample.notes.more' },
-  { depth: 1, tokens: [punct(']')] },
-  { depth: 0, tokens: [punct('}')] },
+  { depth: 2, tokens: [punct("{")] },
+  field("id", "alice-in-wonderland", "required"),
+  field("title", "Alice in Wonderland", "required"),
+  field("author", "Lewis Carroll", "optional"),
+  field("type", "epub", "optional"),
+  field("url", "https://…/alice.epub", "required"),
+  field("hover", "https://…/alice.jpg", "optional", { last: true }),
+  { depth: 2, tokens: [punct("},")] },
+  { depth: 2, tokens: [{ kind: "fold", text: "{ … }" }], noteKey: "home.sample.notes.more" },
+  { depth: 1, tokens: [punct("]")] },
+  { depth: 0, tokens: [punct("}")] },
 ];
 
 const SAMPLE_LINES: SampleLine[] = SAMPLE_LINE_SPECS.map((spec, index) => ({
@@ -73,11 +73,11 @@ const SAMPLE_LINES: SampleLine[] = SAMPLE_LINE_SPECS.map((spec, index) => ({
   number: index + 1,
 }));
 
-const INDENT = '  ';
+const INDENT = "  ";
 
 /** Renders at most one `…` elision as a muted pill. */
 function StringToken({ text }: { text: string }) {
-  const [before, after] = text.split('…');
+  const [before, after] = text.split("…");
   return (
     <Box component="span" sx={{ color: CODE.string }}>
       {before}
@@ -104,15 +104,15 @@ function StringToken({ text }: { text: string }) {
 
 function CodeToken({ token }: { token: Token }) {
   switch (token.kind) {
-    case 'key':
+    case "key":
       return (
         <Box component="span" className="json-key" sx={{ color: CODE.key }}>
           {token.text}
         </Box>
       );
-    case 'string':
+    case "string":
       return <StringToken text={token.text} />;
-    case 'fold':
+    case "fold":
       return (
         <Box
           component="span"
@@ -137,7 +137,7 @@ function CodeToken({ token }: { token: Token }) {
 
 function TagLabel({ tag }: { tag: FieldTag }) {
   const { t } = useTranslation();
-  const required = tag === 'required';
+  const required = tag === "required";
   return (
     <Box
       component="span"
@@ -145,13 +145,13 @@ function TagLabel({ tag }: { tag: FieldTag }) {
         flexShrink: 0,
         px: 0.75,
         borderRadius: 0.75,
-        fontSize: '0.6875rem',
+        fontSize: "0.6875rem",
         fontWeight: 600,
-        lineHeight: '1.125rem',
-        letterSpacing: '0.02em',
+        lineHeight: "1.125rem",
+        letterSpacing: "0.02em",
         color: required ? CODE.surface : CODE.note,
-        bgcolor: required ? CODE.key : 'transparent',
-        border: `1px ${required ? 'solid' : 'dashed'} ${required ? CODE.key : CODE.elided}`,
+        bgcolor: required ? CODE.key : "transparent",
+        border: `1px ${required ? "solid" : "dashed"} ${required ? CODE.key : CODE.elided}`,
       }}
     >
       {t(`home.sample.${tag}`)}
@@ -166,20 +166,20 @@ function SampleRow({ line }: { line: SampleLine }) {
   return (
     <Box
       sx={{
-        display: 'grid',
+        display: "grid",
         gridTemplateColumns: {
-          xs: 'minmax(0, 1fr)',
-          sm: '2.5rem minmax(0, 1fr)',
-          md: '2.5rem 44ch minmax(0, 1fr)',
+          xs: "minmax(0, 1fr)",
+          sm: "2.5rem minmax(0, 1fr)",
+          md: "2.5rem 44ch minmax(0, 1fr)",
         },
-        alignItems: 'center',
+        alignItems: "center",
         columnGap: 1.5,
         px: 1,
         py: { xs: annotated ? 0.5 : 0, md: 0 },
         borderRadius: 1,
         ...(annotated && {
-          '&:hover': { bgcolor: CODE.rowHover },
-          '&:hover .json-key': { textDecoration: 'underline', textUnderlineOffset: '3px' },
+          "&:hover": { bgcolor: CODE.rowHover },
+          "&:hover .json-key": { textDecoration: "underline", textUnderlineOffset: "3px" },
         }),
       }}
     >
@@ -187,10 +187,10 @@ function SampleRow({ line }: { line: SampleLine }) {
         component="span"
         aria-hidden
         sx={{
-          display: { xs: 'none', sm: 'block' },
+          display: { xs: "none", sm: "block" },
           color: CODE.lineNumber,
-          textAlign: 'right',
-          userSelect: 'none',
+          textAlign: "right",
+          userSelect: "none",
         }}
       >
         {line.number}
@@ -198,15 +198,15 @@ function SampleRow({ line }: { line: SampleLine }) {
       <Box
         component="code"
         sx={{
-          fontFamily: 'inherit',
-          whiteSpace: 'pre',
-          overflowX: 'auto',
+          fontFamily: "inherit",
+          whiteSpace: "pre",
+          overflowX: "auto",
           ...(annotated && {
-            display: { md: 'flex' },
-            alignItems: 'center',
-            '&::after': {
+            display: { md: "flex" },
+            alignItems: "center",
+            "&::after": {
               content: '""',
-              display: { xs: 'none', md: 'block' },
+              display: { xs: "none", md: "block" },
               flex: 1,
               minWidth: 16,
               ml: 1.5,
@@ -224,13 +224,13 @@ function SampleRow({ line }: { line: SampleLine }) {
         <Box
           sx={{
             gridColumn: { xs: 1, sm: 2, md: 3 },
-            display: 'flex',
-            alignItems: 'flex-start',
+            display: "flex",
+            alignItems: "flex-start",
             gap: 1,
             py: 0.25,
             pl: { xs: `${line.depth * 2}ch`, md: 0 },
             fontFamily: (theme) => theme.typography.fontFamily,
-            fontSize: '0.8125rem',
+            fontSize: "0.8125rem",
             lineHeight: 1.5,
             color: CODE.note,
           }}
@@ -253,7 +253,7 @@ export function ConfigJsonSample() {
       data-testid="home-json-sample"
       sx={{
         m: 0,
-        overflow: 'hidden',
+        overflow: "hidden",
         borderRadius: 2,
         bgcolor: CODE.surface,
         color: CODE.text,
@@ -263,8 +263,8 @@ export function ConfigJsonSample() {
       <Box
         component="figcaption"
         sx={{
-          display: 'flex',
-          alignItems: 'center',
+          display: "flex",
+          alignItems: "center",
           gap: 1,
           px: 2,
           py: 1.25,
@@ -273,14 +273,14 @@ export function ConfigJsonSample() {
         }}
       >
         <DataObjectOutlinedIcon sx={{ fontSize: 18, color: CODE.key }} />
-        <Typography component="span" sx={{ fontFamily: MONO_FONT, fontSize: '0.875rem' }}>
+        <Typography component="span" sx={{ fontFamily: MONO_FONT, fontSize: "0.875rem" }}>
           configs.json
         </Typography>
         <Typography
           component="span"
-          sx={{ ml: 'auto', fontSize: '0.75rem', color: CODE.elided, letterSpacing: '0.04em' }}
+          sx={{ ml: "auto", fontSize: "0.75rem", color: CODE.elided, letterSpacing: "0.04em" }}
         >
-          {t('home.sample.badge')}
+          {t("home.sample.badge")}
         </Typography>
       </Box>
       <Box
@@ -288,7 +288,7 @@ export function ConfigJsonSample() {
           py: 1.5,
           px: { xs: 0.5, sm: 1 },
           fontFamily: MONO_FONT,
-          fontSize: { xs: '0.75rem', sm: '0.875rem' },
+          fontSize: { xs: "0.75rem", sm: "0.875rem" },
           lineHeight: 1.75,
         }}
       >

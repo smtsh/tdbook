@@ -7,12 +7,12 @@ When to run these while changing code: [change-code-steps.md](change-code-steps.
 ## Setup
 
 ```sh
-export NODE_AUTH_TOKEN=<GitHub PAT with read:packages>   # needed for @mengtaoxin/* packages
+export NODE_AUTH_TOKEN=<GitHub PAT with read:packages>   # needed for @mengtaoxin/* and @smtsh/* packages
 npm install
 npx playwright install chromium                          # needed for verify / e2e
 ```
 
-`.npmrc` routes `@mengtaoxin/*` (the `tdkit` dependency and `@mengtaoxin/oxc-config`) to GitHub Packages; without the token, `npm install` fails on those packages.
+`.npmrc` routes `@mengtaoxin/*` (`tdkit`) and `@smtsh/*` (`@smtsh/oxc-config`) to GitHub Packages; without the token, `npm install` fails on those packages.
 
 ## Develop
 
@@ -52,7 +52,7 @@ npm run type-check    # tsc -b (read-only)
 npm run check         # format:check + lint + type-check (read-only)
 ```
 
-Rules come from `@mengtaoxin/oxc-config` via `oxlint.config.ts` and `oxfmt.config.ts`.
+Rules come from `@smtsh/oxc-config` via `oxlint.config.ts` and `oxfmt.config.ts`.
 
 ## Deploy
 

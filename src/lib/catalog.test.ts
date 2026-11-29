@@ -1,29 +1,29 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
   clearPersistedBookConfigs,
   getBookConfigs,
   getPersistedBookConfigs,
   invalidateBookConfigsCache,
   revalidateBookConfigs,
-} from '@/lib/catalog';
-import { setConfigsUrl } from '@/lib/settings';
+} from "@/lib/catalog";
+import { setConfigsUrl } from "@/lib/settings";
 
 const remoteCatalog = {
   books: [
     {
-      id: 'remote-book',
-      title: 'Remote Book',
-      type: 'epub',
-      url: 'https://example.com/remote.epub',
+      id: "remote-book",
+      title: "Remote Book",
+      type: "epub",
+      url: "https://example.com/remote.epub",
     },
   ],
 };
 
-describe('getBookConfigs localStorage cache', () => {
+describe("getBookConfigs localStorage cache", () => {
   beforeEach(() => {
     localStorage.clear();
     invalidateBookConfigsCache();
-    setConfigsUrl('https://cdn.example.com/configs.json');
+    setConfigsUrl("https://cdn.example.com/configs.json");
   });
 
   afterEach(() => {
@@ -32,63 +32,61 @@ describe('getBookConfigs localStorage cache', () => {
     vi.restoreAllMocks();
   });
 
-  it('persists a successful fetch and reuses it when the network fails', async () => {
+  it("persists a successful fetch and reuses it when the network fails", async () => {
     vi.stubGlobal(
-      'fetch',
-      vi.fn(
-        async () =>
+      "fetch",
+      vi.fn(() =>
+        Promise.resolve(
           new Response(JSON.stringify(remoteCatalog), {
             status: 200,
-            headers: { 'Content-Type': 'application/json' },
+            headers: { "Content-Type": "application/json" },
           }),
+        ),
       ),
     );
 
     const first = await getBookConfigs();
-    expect(first.books.map((b) => b.id)).toEqual(['remote-book']);
-    expect(getPersistedBookConfigs()?.url).toBe('https://cdn.example.com/configs.json');
+    expect(first.books.map((b) => b.id)).toEqual(["remote-book"]);
+    expect(getPersistedBookConfigs()?.url).toBe("https://cdn.example.com/configs.json");
 
     invalidateBookConfigsCache();
     vi.stubGlobal(
-      'fetch',
-      vi.fn(async () => {
-        throw new Error('offline');
-      }),
+      "fetch",
+      vi.fn(() => Promise.reject(new Error("offline"))),
     );
 
     const second = await getBookConfigs();
-    expect(second.books.map((b) => b.id)).toEqual(['remote-book']);
+    expect(second.books.map((b) => b.id)).toEqual(["remote-book"]);
   });
 
-  it('does not return a persisted catalog for a different URL', async () => {
+  it("does not return a persisted catalog for a different URL", async () => {
     localStorage.setItem(
-      'books.configsCache',
+      "books.configsCache",
       JSON.stringify({
-        url: 'https://other.example/configs.json',
+        url: "https://other.example/configs.json",
         books: remoteCatalog.books,
       }),
     );
 
     vi.stubGlobal(
-      'fetch',
-      vi.fn(async () => {
-        throw new Error('offline');
-      }),
+      "fetch",
+      vi.fn(() => Promise.reject(new Error("offline"))),
     );
 
     const result = await getBookConfigs();
     expect(result.books).toEqual([]);
   });
 
-  it('clearPersistedBookConfigs removes the durable cache', async () => {
+  it("clearPersistedBookConfigs removes the durable cache", async () => {
     vi.stubGlobal(
-      'fetch',
-      vi.fn(
-        async () =>
+      "fetch",
+      vi.fn(() =>
+        Promise.resolve(
           new Response(JSON.stringify(remoteCatalog), {
             status: 200,
-            headers: { 'Content-Type': 'application/json' },
+            headers: { "Content-Type": "application/json" },
           }),
+        ),
       ),
     );
 
@@ -100,46 +98,42 @@ describe('getBookConfigs localStorage cache', () => {
     expect(getPersistedBookConfigs()).toBeNull();
 
     vi.stubGlobal(
-      'fetch',
-      vi.fn(async () => {
-        throw new Error('offline');
-      }),
+      "fetch",
+      vi.fn(() => Promise.reject(new Error("offline"))),
     );
     const result = await getBookConfigs();
     expect(result.books).toEqual([]);
   });
 
-  it('serves the persisted catalog without fetching when navigator.onLine is false', async () => {
+  it("serves the persisted catalog without fetching when navigator.onLine is false", async () => {
     localStorage.setItem(
-      'books.configsCache',
+      "books.configsCache",
       JSON.stringify({
-        url: 'https://cdn.example.com/configs.json',
+        url: "https://cdn.example.com/configs.json",
         books: remoteCatalog.books,
       }),
     );
 
-    const fetchMock = vi.fn(async () => {
-      throw new Error('should not fetch while offline');
-    });
-    vi.stubGlobal('fetch', fetchMock);
-    vi.stubGlobal('navigator', { onLine: false });
+    const fetchMock = vi.fn(() => Promise.reject(new Error("should not fetch while offline")));
+    vi.stubGlobal("fetch", fetchMock);
+    vi.stubGlobal("navigator", { onLine: false });
 
     const result = await getBookConfigs();
-    expect(result.books.map((b) => b.id)).toEqual(['remote-book']);
+    expect(result.books.map((b) => b.id)).toEqual(["remote-book"]);
     expect(fetchMock).not.toHaveBeenCalled();
   });
 });
 
-const CONFIGS_URL = 'https://cdn.example.com/configs.json';
+const CONFIGS_URL = "https://cdn.example.com/configs.json";
 
 const updatedCatalog = {
   books: [
     ...remoteCatalog.books,
     {
-      id: 'new-book',
-      title: 'New Book',
-      type: 'pdf',
-      url: 'https://example.com/new.pdf',
+      id: "new-book",
+      title: "New Book",
+      type: "pdf",
+      url: "https://example.com/new.pdf",
     },
   ],
 };
@@ -147,15 +141,15 @@ const updatedCatalog = {
 function jsonResponse(body: unknown): Response {
   return new Response(JSON.stringify(body), {
     status: 200,
-    headers: { 'Content-Type': 'application/json' },
+    headers: { "Content-Type": "application/json" },
   });
 }
 
 function persistCatalog(books: unknown[]) {
-  localStorage.setItem('books.configsCache', JSON.stringify({ url: CONFIGS_URL, books }));
+  localStorage.setItem("books.configsCache", JSON.stringify({ url: CONFIGS_URL, books }));
 }
 
-describe('getBookConfigs / revalidateBookConfigs remote updates', () => {
+describe("getBookConfigs / revalidateBookConfigs remote updates", () => {
   beforeEach(() => {
     localStorage.clear();
     invalidateBookConfigsCache();
@@ -169,103 +163,99 @@ describe('getBookConfigs / revalidateBookConfigs remote updates', () => {
     vi.restoreAllMocks();
   });
 
-  it('serves the persisted catalog without waiting for the network', async () => {
+  it("serves the persisted catalog without waiting for the network", async () => {
     persistCatalog(remoteCatalog.books);
     const fetchMock = vi.fn(() => new Promise<Response>(() => {}));
-    vi.stubGlobal('fetch', fetchMock);
+    vi.stubGlobal("fetch", fetchMock);
 
     const result = await getBookConfigs();
-    expect(result.books.map((b) => b.id)).toEqual(['remote-book']);
+    expect(result.books.map((b) => b.id)).toEqual(["remote-book"]);
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
-  it('revalidates past the HTTP cache and picks up a remote update', async () => {
+  it("revalidates past the HTTP cache and picks up a remote update", async () => {
     persistCatalog(remoteCatalog.books);
-    const fetchMock = vi.fn(async (_input: RequestInfo | URL, _init?: RequestInit) =>
-      jsonResponse(updatedCatalog),
+    const fetchMock = vi.fn((_input: RequestInfo | URL, _init?: RequestInit) =>
+      Promise.resolve(jsonResponse(updatedCatalog)),
     );
-    vi.stubGlobal('fetch', fetchMock);
+    vi.stubGlobal("fetch", fetchMock);
 
     await getBookConfigs();
     expect(await revalidateBookConfigs()).toBe(true);
 
     expect(fetchMock).toHaveBeenCalledTimes(1);
     expect(fetchMock.mock.calls[0]?.[0]).toBe(CONFIGS_URL);
-    expect(fetchMock.mock.calls[0]?.[1]?.cache).toBe('no-cache');
+    expect(fetchMock.mock.calls[0]?.[1]?.cache).toBe("no-cache");
 
     const result = await getBookConfigs();
-    expect(result.books.map((b) => b.id)).toEqual(['remote-book', 'new-book']);
-    expect(getPersistedBookConfigs()?.books.map((b) => b.id)).toEqual(['remote-book', 'new-book']);
+    expect(result.books.map((b) => b.id)).toEqual(["remote-book", "new-book"]);
+    expect(getPersistedBookConfigs()?.books.map((b) => b.id)).toEqual(["remote-book", "new-book"]);
   });
 
-  it('reports no change when the remote catalog is identical', async () => {
+  it("reports no change when the remote catalog is identical", async () => {
     persistCatalog(remoteCatalog.books);
     vi.stubGlobal(
-      'fetch',
-      vi.fn(async () => jsonResponse(remoteCatalog)),
+      "fetch",
+      vi.fn(() => Promise.resolve(jsonResponse(remoteCatalog))),
     );
 
     await getBookConfigs();
     expect(await revalidateBookConfigs()).toBe(false);
   });
 
-  it('keeps the current catalog when revalidation fails', async () => {
+  it("keeps the current catalog when revalidation fails", async () => {
     persistCatalog(remoteCatalog.books);
     vi.stubGlobal(
-      'fetch',
-      vi.fn(async () => {
-        throw new Error('unreachable');
-      }),
+      "fetch",
+      vi.fn(() => Promise.reject(new Error("unreachable"))),
     );
 
     await getBookConfigs();
     expect(await revalidateBookConfigs()).toBe(false);
-    expect((await getBookConfigs()).books.map((b) => b.id)).toEqual(['remote-book']);
-    expect(getPersistedBookConfigs()?.books.map((b) => b.id)).toEqual(['remote-book']);
+    expect((await getBookConfigs()).books.map((b) => b.id)).toEqual(["remote-book"]);
+    expect(getPersistedBookConfigs()?.books.map((b) => b.id)).toEqual(["remote-book"]);
   });
 
-  it('does not revalidate while navigator.onLine is false', async () => {
+  it("does not revalidate while navigator.onLine is false", async () => {
     persistCatalog(remoteCatalog.books);
-    const fetchMock = vi.fn(async () => jsonResponse(updatedCatalog));
-    vi.stubGlobal('fetch', fetchMock);
-    vi.stubGlobal('navigator', { onLine: false });
+    const fetchMock = vi.fn(() => Promise.resolve(jsonResponse(updatedCatalog)));
+    vi.stubGlobal("fetch", fetchMock);
+    vi.stubGlobal("navigator", { onLine: false });
 
     expect(await revalidateBookConfigs()).toBe(false);
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
-  it('ignores a response without a books array instead of wiping the cache', async () => {
+  it("ignores a response without a books array instead of wiping the cache", async () => {
     persistCatalog(remoteCatalog.books);
     vi.stubGlobal(
-      'fetch',
-      vi.fn(async () => jsonResponse({ unexpected: true })),
+      "fetch",
+      vi.fn(() => Promise.resolve(jsonResponse({ unexpected: true }))),
     );
 
     expect(await revalidateBookConfigs()).toBe(false);
-    expect((await getBookConfigs()).books.map((b) => b.id)).toEqual(['remote-book']);
-    expect(getPersistedBookConfigs()?.books.map((b) => b.id)).toEqual(['remote-book']);
+    expect((await getBookConfigs()).books.map((b) => b.id)).toEqual(["remote-book"]);
+    expect(getPersistedBookConfigs()?.books.map((b) => b.id)).toEqual(["remote-book"]);
   });
 
-  it('retries the network after a failed first load instead of pinning an empty list', async () => {
+  it("retries the network after a failed first load instead of pinning an empty list", async () => {
     vi.stubGlobal(
-      'fetch',
-      vi.fn(async () => {
-        throw new Error('unreachable');
-      }),
+      "fetch",
+      vi.fn(() => Promise.reject(new Error("unreachable"))),
     );
     expect((await getBookConfigs()).books).toEqual([]);
 
     vi.stubGlobal(
-      'fetch',
-      vi.fn(async () => jsonResponse(remoteCatalog)),
+      "fetch",
+      vi.fn(() => Promise.resolve(jsonResponse(remoteCatalog))),
     );
-    expect((await getBookConfigs()).books.map((b) => b.id)).toEqual(['remote-book']);
+    expect((await getBookConfigs()).books.map((b) => b.id)).toEqual(["remote-book"]);
   });
 
-  it('skips revalidation shortly after a successful download, then checks again later', async () => {
-    vi.useFakeTimers({ toFake: ['Date'] });
-    const fetchMock = vi.fn(async () => jsonResponse(remoteCatalog));
-    vi.stubGlobal('fetch', fetchMock);
+  it("skips revalidation shortly after a successful download, then checks again later", async () => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    const fetchMock = vi.fn(() => Promise.resolve(jsonResponse(remoteCatalog)));
+    vi.stubGlobal("fetch", fetchMock);
 
     await getBookConfigs();
     expect(fetchMock).toHaveBeenCalledTimes(1);
@@ -278,10 +268,10 @@ describe('getBookConfigs / revalidateBookConfigs remote updates', () => {
     expect(fetchMock).toHaveBeenCalledTimes(2);
   });
 
-  it('does not let an in-flight download for an old URL overwrite the new one', async () => {
+  it("does not let an in-flight download for an old URL overwrite the new one", async () => {
     let resolveOld: (response: Response) => void = () => {};
     vi.stubGlobal(
-      'fetch',
+      "fetch",
       vi.fn(
         () =>
           new Promise<Response>((resolve) => {
@@ -291,7 +281,7 @@ describe('getBookConfigs / revalidateBookConfigs remote updates', () => {
     );
     const pending = getBookConfigs();
 
-    setConfigsUrl('https://other.example/configs.json');
+    setConfigsUrl("https://other.example/configs.json");
     invalidateBookConfigsCache();
     resolveOld(jsonResponse(remoteCatalog));
     await pending;

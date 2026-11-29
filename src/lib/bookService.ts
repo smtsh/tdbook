@@ -1,16 +1,16 @@
-import { ensureBookCached } from './bookCache';
-import type { CacheProgress } from './cacheIngest';
-import { getBookCacheMeta, getCachedBlobUrl, putMeta, type BookCacheMeta } from './cacheStore';
-import type { BookListItem, BookRecord } from './bookTypes';
+import { ensureBookCached } from "./bookCache";
+import type { CacheProgress } from "./cacheIngest";
+import { getBookCacheMeta, getCachedBlobUrl, putMeta, type BookCacheMeta } from "./cacheStore";
+import type { BookListItem, BookRecord } from "./bookTypes";
 import {
   bookTypeOf,
   getBookConfigs,
   optionalCoverUrl,
   revalidateBookConfigs,
   type BookConfig,
-} from './catalog';
-import { getFormatAdapter } from './formats';
-import { isSafeSegment } from './paths';
+} from "./catalog";
+import { getFormatAdapter } from "./formats";
+import { isSafeSegment } from "./paths";
 
 function resolveCoverUrl(config: BookConfig, extracted: string | null): string | null {
   return optionalCoverUrl(config.hover) ?? extracted;
@@ -60,7 +60,7 @@ export async function getBook(
   try {
     await ensureBookCached(config.url, { format: adapter, catalogId: config.id, onProgress });
   } catch (error) {
-    throw error instanceof Error ? error : new Error('errors.cacheBookFailed');
+    throw error instanceof Error ? error : new Error("errors.cacheBookFailed");
   }
 
   const record = await adapter.open(id, config);
@@ -96,7 +96,7 @@ export async function listBooks(): Promise<BookListResult> {
         id: config.id,
         type,
         title: config.title,
-        author: (config.author ?? '').trim(),
+        author: (config.author ?? "").trim(),
         sourceUrl: config.url,
         cached,
         coverUrl: resolveCoverUrl(config, extractedCover),

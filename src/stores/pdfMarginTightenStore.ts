@@ -1,11 +1,11 @@
-import { create } from 'zustand';
+import { create } from "zustand";
 import {
   getPdfMarginTightenForBook,
   loadPdfMarginTightenByBookId,
   type PdfMarginTightenByBookId,
   setPdfMarginTightenForBook,
   storePdfMarginTightenByBookId,
-} from '@/lib/pdfMarginTightenStorage';
+} from "@/lib/pdfMarginTightenStorage";
 
 type PdfMarginTightenState = {
   byBookId: PdfMarginTightenByBookId;
