@@ -1,7 +1,7 @@
-import { getConfigsUrl } from '../settings';
-import { normalizeBookConfigs } from './normalize';
-import { getPersistedBookConfigs, persistBookConfigs } from './persist';
-import type { BookConfig, BookConfigsFile, BookConfigsResult } from './types';
+import { getConfigsUrl } from "../settings";
+import { normalizeBookConfigs } from "./normalize";
+import { getPersistedBookConfigs, persistBookConfigs } from "./persist";
+import type { BookConfig, BookConfigsFile, BookConfigsResult } from "./types";
 
 const FETCH_TIMEOUT_MS = 10_000;
 /** Book-list revisits within this window reuse the last download instead of refetching. */
@@ -32,7 +32,7 @@ function persistedResultFor(url: string): BookConfigsResult | null {
 
 function isNavigatorOffline(): boolean {
   try {
-    return typeof navigator !== 'undefined' && navigator.onLine === false;
+    return typeof navigator !== "undefined" && navigator.onLine === false;
   } catch {
     return false;
   }
@@ -48,7 +48,7 @@ async function downloadBookConfigs(url: string): Promise<BookConfig[] | null> {
   try {
     // `no-cache` revalidates with the server (ETag / Last-Modified) so remote
     // edits are not hidden behind the HTTP cache.
-    const response = await fetch(url, { cache: 'no-cache', signal: controller.signal });
+    const response = await fetch(url, { cache: "no-cache", signal: controller.signal });
     if (!response.ok) return null;
     const parsed = (await response.json()) as Partial<BookConfigsFile> | null;
     return Array.isArray(parsed?.books) ? parsed.books : null;

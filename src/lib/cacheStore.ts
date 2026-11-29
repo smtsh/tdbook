@@ -1,12 +1,12 @@
-import { Dexie, type EntityTable, type Table } from 'dexie';
-import type { BookType } from './bookTypes';
+import { Dexie, type EntityTable, type Table } from "dexie";
+import type { BookType } from "./bookTypes";
 
 export type BookCacheMeta = {
   sourceUrl: string;
   type: BookType;
   /** Catalog identity (configs.json `id`). */
   id: string;
-  status: 'ready';
+  status: "ready";
   downloadedAt: number;
   /** Set by format snapshot after ingest; omitted on pre-snapshot caches. */
   pageCount?: number;
@@ -22,17 +22,17 @@ type CachedFileRecord = {
   blob: Blob;
 };
 
-const db = new Dexie('tdbook-cache') as Dexie & {
-  meta: EntityTable<BookCacheMeta, 'sourceUrl'>;
+const db = new Dexie("tdbook-cache") as Dexie & {
+  meta: EntityTable<BookCacheMeta, "sourceUrl">;
   files: Table<CachedFileRecord, [string, string]>;
 };
 
 db.version(1).stores({
-  meta: 'sourceUrl',
-  files: '[sourceUrl+relativePath], sourceUrl',
+  meta: "sourceUrl",
+  files: "[sourceUrl+relativePath], sourceUrl",
 });
 
-const KEY_SEP = '\0';
+const KEY_SEP = "\0";
 
 const blobUrlCache = new Map<string, string>();
 const pendingBlobUrls = new Map<string, Promise<string | null>>();
@@ -43,7 +43,7 @@ function blobUrlKey(sourceUrl: string, relativePath: string) {
 
 export async function getBookCacheMeta(sourceUrl: string): Promise<BookCacheMeta | null> {
   const meta = await db.meta.get(sourceUrl);
-  return meta?.status === 'ready' ? meta : null;
+  return meta?.status === "ready" ? meta : null;
 }
 
 export async function isBookCached(sourceUrl: string): Promise<boolean> {
@@ -110,9 +110,9 @@ function revokeBlobUrlsForSource(sourceUrl: string) {
 export async function deleteBookCacheRecords(sourceUrl: string): Promise<void> {
   revokeBlobUrlsForSource(sourceUrl);
 
-  await db.transaction('rw', db.meta, db.files, async () => {
+  await db.transaction("rw", db.meta, db.files, async () => {
     await db.meta.delete(sourceUrl);
-    await db.files.where('sourceUrl').equals(sourceUrl).delete();
+    await db.files.where("sourceUrl").equals(sourceUrl).delete();
   });
 }
 
@@ -122,7 +122,7 @@ export async function clearAllCacheRecords(): Promise<void> {
   }
   blobUrlCache.clear();
 
-  await db.transaction('rw', db.meta, db.files, async () => {
+  await db.transaction("rw", db.meta, db.files, async () => {
     await Promise.all([db.meta.clear(), db.files.clear()]);
   });
 }

@@ -1,16 +1,16 @@
-import type { RecentRead } from '@/lib/recentReads';
+import type { RecentRead } from "@/lib/recentReads";
 
-export const RECENT_READS_STORAGE_KEY = 'books.recentReads';
+export const RECENT_READS_STORAGE_KEY = "books.recentReads";
 
 function isRecentRead(value: unknown): value is RecentRead {
-  if (!value || typeof value !== 'object') return false;
+  if (!value || typeof value !== "object") return false;
   const item = value as Record<string, unknown>;
   return (
-    typeof item.bookId === 'string' &&
+    typeof item.bookId === "string" &&
     item.bookId.length > 0 &&
-    typeof item.enteredAt === 'number' &&
+    typeof item.enteredAt === "number" &&
     Number.isFinite(item.enteredAt) &&
-    typeof item.lastAccessedAt === 'number' &&
+    typeof item.lastAccessedAt === "number" &&
     Number.isFinite(item.lastAccessedAt)
   );
 }
@@ -33,6 +33,6 @@ export function storeRecentReads(recentReads: RecentRead[]): void {
   try {
     localStorage.setItem(RECENT_READS_STORAGE_KEY, JSON.stringify({ recentReads }));
   } catch {
-    throw new Error('errors.localStorageWrite');
+    throw new Error("errors.localStorageWrite");
   }
 }

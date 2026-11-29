@@ -6,11 +6,11 @@ export function isRemotePath(path: string) {
 export function isSiteAbsolutePath(path: string) {
   const trimmed = path.trim();
   return (
-    trimmed.startsWith('/') &&
-    !trimmed.startsWith('//') &&
-    !trimmed.includes('..') &&
-    !trimmed.includes('\\') &&
-    !trimmed.includes('\0')
+    trimmed.startsWith("/") &&
+    !trimmed.startsWith("//") &&
+    !trimmed.includes("..") &&
+    !trimmed.includes("\\") &&
+    !trimmed.includes("\0")
   );
 }
 
@@ -23,31 +23,31 @@ export function isCatalogResourcePath(path: string) {
 export function isSafeSegment(value: string) {
   return (
     value.length > 0 &&
-    !value.includes('\0') &&
-    !value.includes('..') &&
-    !value.includes('/') &&
-    !value.includes('\\')
+    !value.includes("\0") &&
+    !value.includes("..") &&
+    !value.includes("/") &&
+    !value.includes("\\")
   );
 }
 
 /** Resolve a path relative to an EPUB page href into a normalized package path. */
 export function resolveEpubAssetPath(pageHref: string, relativeHref: string) {
-  const directory = pageHref.includes('/') ? pageHref.slice(0, pageHref.lastIndexOf('/')) : '';
+  const directory = pageHref.includes("/") ? pageHref.slice(0, pageHref.lastIndexOf("/")) : "";
   const joined = directory ? `${directory}/${relativeHref}` : relativeHref;
   return normalizeEpubPath(joined);
 }
 
 export function normalizeEpubPath(href: string) {
   const decoded = decodeURI(href);
-  const parts = decoded.replace(/\\/g, '/').split('/');
+  const parts = decoded.replace(/\\/g, "/").split("/");
   const stack: string[] = [];
   for (const part of parts) {
-    if (!part || part === '.') continue;
-    if (part === '..') {
+    if (!part || part === ".") continue;
+    if (part === "..") {
       stack.pop();
       continue;
     }
     stack.push(part);
   }
-  return stack.join('/');
+  return stack.join("/");
 }

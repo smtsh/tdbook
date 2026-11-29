@@ -1,6 +1,6 @@
-import { create } from 'zustand';
-import i18n, { setAppLocale } from '@/i18n';
-import { getStoredLocale, setStoredLocale, type AppLocale } from '@/lib/locale';
+import { create } from "zustand";
+import i18n, { setAppLocale } from "@/i18n";
+import { getStoredLocale, setStoredLocale, type AppLocale } from "@/lib/locale";
 
 type LocaleState = {
   locale: AppLocale;
@@ -21,8 +21,8 @@ export const useLocaleStore = create<LocaleState>((set) => ({
 }));
 
 /** Keep store in sync if i18n language changes outside the store. */
-i18n.on('languageChanged', (lng) => {
-  if (lng === 'en' || lng === 'zh') {
+i18n.on("languageChanged", (lng) => {
+  if (lng === "en" || lng === "zh") {
     useLocaleStore.setState({ locale: lng });
   }
 });

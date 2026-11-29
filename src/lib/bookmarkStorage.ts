@@ -1,21 +1,21 @@
-import type { Bookmark } from '@/lib/bookmarks';
+import type { Bookmark } from "@/lib/bookmarks";
 
-export const BOOKMARKS_STORAGE_KEY = 'books.bookmarks';
+export const BOOKMARKS_STORAGE_KEY = "books.bookmarks";
 
 function isBookmark(value: unknown): value is Bookmark {
-  if (!value || typeof value !== 'object') return false;
+  if (!value || typeof value !== "object") return false;
   const item = value as Record<string, unknown>;
   return (
-    typeof item.id === 'string' &&
+    typeof item.id === "string" &&
     item.id.length > 0 &&
-    typeof item.bookId === 'string' &&
+    typeof item.bookId === "string" &&
     item.bookId.length > 0 &&
-    (item.name === undefined || (typeof item.name === 'string' && item.name.length > 0)) &&
-    typeof item.savedAt === 'number' &&
+    (item.name === undefined || (typeof item.name === "string" && item.name.length > 0)) &&
+    typeof item.savedAt === "number" &&
     Number.isFinite(item.savedAt) &&
     Number.isInteger(item.page) &&
     (item.page as number) >= 1 &&
-    typeof item.location === 'string'
+    typeof item.location === "string"
   );
 }
 
@@ -37,6 +37,6 @@ export function storeBookmarks(bookmarks: Bookmark[]): void {
   try {
     localStorage.setItem(BOOKMARKS_STORAGE_KEY, JSON.stringify({ bookmarks }));
   } catch {
-    throw new Error('errors.localStorageWrite');
+    throw new Error("errors.localStorageWrite");
   }
 }

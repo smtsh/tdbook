@@ -1,19 +1,19 @@
-import Paper from '@mui/material/Paper';
-import { useEffect, useRef } from 'react';
+import Paper from "@mui/material/Paper";
+import { useEffect, useRef } from "react";
 import {
   attachEpubShadow,
   clearEpubShadow,
   renderEpubShadow,
   scrollEpubHash,
-} from '@/lib/epubShadow';
-import type { RewrittenPage } from '@/lib/rewriteHtml';
+} from "@/lib/epubShadow";
+import type { RewrittenPage } from "@/lib/rewriteHtml";
 
 type EpubReaderPaneProps = {
   rewritten: RewrittenPage;
   hash?: string;
 };
 
-export function EpubReaderPane({ rewritten, hash = '' }: EpubReaderPaneProps) {
+export function EpubReaderPane({ rewritten, hash = "" }: EpubReaderPaneProps) {
   const hostRef = useRef<HTMLDivElement | null>(null);
   const shadowRef = useRef<ShadowRoot | null>(null);
 
@@ -38,10 +38,10 @@ export function EpubReaderPane({ rewritten, hash = '' }: EpubReaderPaneProps) {
     <Paper
       elevation={3}
       sx={{
-        mx: 'auto',
+        mx: "auto",
         p: { xs: 3, sm: 5 },
         maxWidth: 720,
-        minHeight: '70vh',
+        minHeight: "70vh",
         borderRadius: 1,
       }}
     >

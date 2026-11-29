@@ -1,8 +1,8 @@
-import Container from '@mui/material/Container';
-import Link from '@mui/material/Link';
-import Typography from '@mui/material/Typography';
-import { useTranslation } from 'react-i18next';
-import { PROJECT_URL } from '@/lib/projectLinks';
+import Container from "@mui/material/Container";
+import Link from "@mui/material/Link";
+import Typography from "@mui/material/Typography";
+import { useTranslation } from "react-i18next";
+import { PROJECT_URL } from "@/lib/projectLinks";
 
 export function AboutPage() {
   const { t } = useTranslation();
@@ -10,10 +10,10 @@ export function AboutPage() {
   return (
     <Container maxWidth="sm" sx={{ py: 8 }}>
       <Typography variant="body1" color="text.secondary" sx={{ mb: 3 }}>
-        {t('about.body')}
+        {t("about.body")}
       </Typography>
       <Typography variant="h6" component="h2" sx={{ mb: 1 }}>
-        {t('about.projectUrl')}
+        {t("about.projectUrl")}
       </Typography>
       <Link href={PROJECT_URL} target="_blank" rel="noopener noreferrer">
         {PROJECT_URL}

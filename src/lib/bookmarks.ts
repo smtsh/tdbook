@@ -92,7 +92,7 @@ export function updateBookmark(
 /** Naming a bookmark makes it permanent. */
 export function renameBookmark(list: Bookmark[], id: string, name: string): Bookmark[] {
   const trimmed = name.trim();
-  if (!trimmed) throw new Error('errors.invalidBookmarkName');
+  if (!trimmed) throw new Error("errors.invalidBookmarkName");
   return list.map((bookmark) => (bookmark.id === id ? { ...bookmark, name: trimmed } : bookmark));
 }
 
@@ -101,9 +101,9 @@ export function removeBookmark(list: Bookmark[], id: string): Bookmark[] {
 }
 
 const TIME_FORMAT: Intl.DateTimeFormatOptions = {
-  hour: '2-digit',
-  minute: '2-digit',
-  hourCycle: 'h23',
+  hour: "2-digit",
+  minute: "2-digit",
+  hourCycle: "h23",
 };
 
 /** Time only for today; month and day otherwise; plus year when it differs from `now`. */
@@ -116,9 +116,9 @@ export function formatBookmarkTime(savedAt: number, now: number, locale: string)
   const options: Intl.DateTimeFormatOptions = sameDay
     ? TIME_FORMAT
     : {
-        ...(sameYear ? {} : { year: 'numeric' }),
-        month: 'short',
-        day: 'numeric',
+        ...(sameYear ? {} : { year: "numeric" }),
+        month: "short",
+        day: "numeric",
         ...TIME_FORMAT,
       };
   return new Intl.DateTimeFormat(locale, options).format(saved);

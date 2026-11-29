@@ -1,12 +1,12 @@
-import { useNavigate, useRouterState } from '@tanstack/react-router';
-import { useState, useSyncExternalStore } from 'react';
-import { useTranslation } from 'react-i18next';
-import { BookmarkEditDialog } from '@/components/BookmarkEditDialog';
-import type { ReaderBookmarksProps } from '@/components/readerBookmarksTypes';
-import { translateError } from '@/i18n';
-import { type Bookmark, groupBookBookmarks } from '@/lib/bookmarks';
-import { captureReaderLocation, locationToRouterHash } from '@/lib/epubAnchor';
-import { useBookmarksStore } from '@/stores/bookmarksStore';
+import { useNavigate, useRouterState } from "@tanstack/react-router";
+import { useState, useSyncExternalStore } from "react";
+import { useTranslation } from "react-i18next";
+import { BookmarkEditDialog } from "@/components/BookmarkEditDialog";
+import type { ReaderBookmarksProps } from "@/components/readerBookmarksTypes";
+import { translateError } from "@/i18n";
+import { type Bookmark, groupBookBookmarks } from "@/lib/bookmarks";
+import { captureReaderLocation, locationToRouterHash } from "@/lib/epubAnchor";
+import { useBookmarksStore } from "@/stores/bookmarksStore";
 
 const MINUTE_MS = 60_000;
 
@@ -36,16 +36,16 @@ export function useReaderBookmarks({ bookId, onDone, onNotice }: ReaderBookmarks
       // Prefer content-stable EPUB anchors (#char:N) over URL hash / scroll ratios
       // so resize of the browser window does not drift the restored position.
       save({ bookId, page, location: captureReaderLocation() || hash });
-      onNotice('success', t('bookmarks.saved'));
+      onNotice("success", t("bookmarks.saved"));
     } catch (err) {
-      onNotice('error', translateError(err, 'bookmarks.saveFailed'));
+      onNotice("error", translateError(err, "bookmarks.saveFailed"));
     }
     onDone();
   }
 
   function jump(bookmark: Bookmark) {
     void navigate({
-      to: '/book/$id',
+      to: "/book/$id",
       params: { id: bookId },
       search: { page: bookmark.page },
       hash: locationToRouterHash(bookmark.location),

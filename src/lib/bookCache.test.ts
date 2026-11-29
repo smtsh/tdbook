@@ -1,15 +1,15 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { clearAllBookCaches, clearBookCache, ensureBookCached } from '@/lib/bookCache';
-import type { CacheProgress } from '@/lib/cacheIngest';
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { clearAllBookCaches, clearBookCache, ensureBookCached } from "@/lib/bookCache";
+import type { CacheProgress } from "@/lib/cacheIngest";
 import {
   clearAllCacheRecords,
   getCachedFile,
   isBookCached,
   putFiles,
   resetBlobUrlCacheForTests,
-} from '@/lib/cacheStore';
+} from "@/lib/cacheStore";
 
-const SOURCE_URL = 'https://example.com/book.epub';
+const SOURCE_URL = "https://example.com/book.epub";
 
 /** fetch stub whose response is held until `release()`; rejects when its signal aborts. */
 function gatedFetch() {
@@ -20,9 +20,9 @@ function gatedFetch() {
   const fetchMock = vi.fn(async (_input: RequestInfo | URL, init?: RequestInit) => {
     await new Promise<void>((resolve, reject) => {
       void released.then(resolve);
-      init?.signal?.addEventListener('abort', () => reject(init.signal?.reason));
+      init?.signal?.addEventListener("abort", () => reject(init.signal?.reason));
     });
-    return new Response(new Blob(['book']));
+    return new Response(new Blob(["book"]));
   });
   return { fetchMock, release };
 }
@@ -36,18 +36,18 @@ function gate() {
 }
 
 async function writeFileIngest(sourceUrl: string) {
-  await putFiles(sourceUrl, [{ relativePath: 'x', blob: new Blob(['x']) }]);
+  await putFiles(sourceUrl, [{ relativePath: "x", blob: new Blob(["x"]) }]);
 }
 
 function ensure(onProgress?: (progress: CacheProgress) => void, ingest = writeFileIngest) {
   return ensureBookCached(SOURCE_URL, {
-    format: { type: 'epub', ingest, snapshot: async () => null },
-    catalogId: 'book',
+    format: { type: "epub", ingest, snapshot: () => Promise.resolve(null) },
+    catalogId: "book",
     onProgress,
   });
 }
 
-describe('bookCache lifecycle', () => {
+describe("bookCache lifecycle", () => {
   beforeEach(async () => {
     resetBlobUrlCacheForTests();
     await clearAllCacheRecords();
@@ -57,9 +57,9 @@ describe('bookCache lifecycle', () => {
     vi.unstubAllGlobals();
   });
 
-  it('does not re-cache a book cleared while its download is in flight', async () => {
+  it("does not re-cache a book cleared while its download is in flight", async () => {
     const { fetchMock, release } = gatedFetch();
-    vi.stubGlobal('fetch', fetchMock);
+    vi.stubGlobal("fetch", fetchMock);
 
     const pending = ensure();
     const settled = pending.catch((err: unknown) => err);
@@ -69,15 +69,15 @@ describe('bookCache lifecycle', () => {
     release();
     await cleared;
 
-    expect(await settled).toEqual(new Error('errors.cacheCleared'));
+    expect(await settled).toEqual(new Error("errors.cacheCleared"));
     expect(await isBookCached(SOURCE_URL)).toBe(false);
-    expect(await getCachedFile(SOURCE_URL, 'x')).toBeNull();
+    expect(await getCachedFile(SOURCE_URL, "x")).toBeNull();
   });
 
-  it('drops files written by an ingest that finishes after the clear', async () => {
+  it("drops files written by an ingest that finishes after the clear", async () => {
     vi.stubGlobal(
-      'fetch',
-      vi.fn(async () => new Response(new Blob(['book']))),
+      "fetch",
+      vi.fn(() => Promise.resolve(new Response(new Blob(["book"])))),
     );
     const ingestStarted = gate();
     const ingestRelease = gate();
@@ -94,14 +94,14 @@ describe('bookCache lifecycle', () => {
     ingestRelease.open();
     await cleared;
 
-    expect(await settled).toEqual(new Error('errors.cacheCleared'));
+    expect(await settled).toEqual(new Error("errors.cacheCleared"));
     expect(await isBookCached(SOURCE_URL)).toBe(false);
-    expect(await getCachedFile(SOURCE_URL, 'x')).toBeNull();
+    expect(await getCachedFile(SOURCE_URL, "x")).toBeNull();
   });
 
-  it('does not re-cache in-flight downloads after clearing all caches', async () => {
+  it("does not re-cache in-flight downloads after clearing all caches", async () => {
     const { fetchMock, release } = gatedFetch();
-    vi.stubGlobal('fetch', fetchMock);
+    vi.stubGlobal("fetch", fetchMock);
 
     const settled = ensure().catch((err: unknown) => err);
     await vi.waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(1));
@@ -110,31 +110,33 @@ describe('bookCache lifecycle', () => {
     release();
     await cleared;
 
-    expect(await settled).toEqual(new Error('errors.cacheCleared'));
+    expect(await settled).toEqual(new Error("errors.cacheCleared"));
     expect(await isBookCached(SOURCE_URL)).toBe(false);
   });
 
-  it('downloads again when opened after a clear', async () => {
+  it("downloads again when opened after a clear", async () => {
     const first = gatedFetch();
-    vi.stubGlobal('fetch', first.fetchMock);
+    vi.stubGlobal("fetch", first.fetchMock);
     const settled = ensure().catch((err: unknown) => err);
     await vi.waitFor(() => expect(first.fetchMock).toHaveBeenCalledTimes(1));
-    await Promise.all([clearBookCache(SOURCE_URL), first.release()]);
+    const cleared = clearBookCache(SOURCE_URL);
+    first.release();
+    await cleared;
     await settled;
 
     vi.stubGlobal(
-      'fetch',
-      vi.fn(async () => new Response(new Blob(['book']))),
+      "fetch",
+      vi.fn(() => Promise.resolve(new Response(new Blob(["book"])))),
     );
     await ensure();
 
     expect(await isBookCached(SOURCE_URL)).toBe(true);
-    expect(await getCachedFile(SOURCE_URL, 'x')).not.toBeNull();
+    expect(await getCachedFile(SOURCE_URL, "x")).not.toBeNull();
   });
 
-  it('reports progress to every concurrent caller of the same book', async () => {
+  it("reports progress to every concurrent caller of the same book", async () => {
     const { fetchMock, release } = gatedFetch();
-    vi.stubGlobal('fetch', fetchMock);
+    vi.stubGlobal("fetch", fetchMock);
     const first: CacheProgress[] = [];
     const second: CacheProgress[] = [];
 
@@ -144,7 +146,7 @@ describe('bookCache lifecycle', () => {
     await Promise.all([a, b]);
 
     expect(second.map((progress) => progress.phase)).toEqual(first.map((p) => p.phase));
-    expect(second.map((progress) => progress.phase)).toContain('download');
-    expect(second.at(-1)?.phase).toBe('done');
+    expect(second.map((progress) => progress.phase)).toContain("download");
+    expect(second.at(-1)?.phase).toBe("done");
   });
 });

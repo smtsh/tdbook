@@ -1,45 +1,45 @@
-import { describe, expect, it, vi } from 'vitest';
-import type { EpubBookRecord } from '@/lib/bookTypes';
-import { documentLang, rewritePageHtml } from '@/lib/rewriteHtml';
+import { describe, expect, it, vi } from "vitest";
+import type { EpubBookRecord } from "@/lib/bookTypes";
+import { documentLang, rewritePageHtml } from "@/lib/rewriteHtml";
 
-vi.mock('@/lib/cacheStore', () => ({
-  getCachedBlobUrl: vi.fn(async (_source: string, path: string) => {
-    if (path.endsWith('.css')) return 'data:text/css,/*cached*/';
-    if (path.endsWith('.png')) return 'data:image/png;base64,aa==';
-    return null;
+vi.mock("@/lib/cacheStore", () => ({
+  getCachedBlobUrl: vi.fn((_source: string, path: string) => {
+    if (path.endsWith(".css")) return Promise.resolve("data:text/css,/*cached*/");
+    if (path.endsWith(".png")) return Promise.resolve("data:image/png;base64,aa==");
+    return Promise.resolve(null);
   }),
 }));
 
 function epubBook(overrides: Partial<EpubBookRecord> = {}): EpubBookRecord {
   return {
-    id: 'sample',
-    type: 'epub',
-    title: 'Sample',
-    author: '',
-    description: '',
-    sourceUrl: 'https://example.com/a.epub',
+    id: "sample",
+    type: "epub",
+    title: "Sample",
+    author: "",
+    description: "",
+    sourceUrl: "https://example.com/a.epub",
     coverHref: null,
     coverUrl: null,
-    opfDir: 'OEBPS',
-    stylesheetHrefs: ['OEBPS/style.css'],
+    opfDir: "OEBPS",
+    stylesheetHrefs: ["OEBPS/style.css"],
     pages: [
       {
-        id: 'c1',
-        href: 'OEBPS/chapter1.xhtml',
-        mediaType: 'application/xhtml+xml',
+        id: "c1",
+        href: "OEBPS/chapter1.xhtml",
+        mediaType: "application/xhtml+xml",
       },
       {
-        id: 'c2',
-        href: 'OEBPS/chapter2.xhtml',
-        mediaType: 'application/xhtml+xml',
+        id: "c2",
+        href: "OEBPS/chapter2.xhtml",
+        mediaType: "application/xhtml+xml",
       },
     ],
     ...overrides,
   };
 }
 
-describe('rewritePageHtml', () => {
-  it('rewrites internal chapter links to reader routes and assets to blob URLs', async () => {
+describe("rewritePageHtml", () => {
+  it("rewrites internal chapter links to reader routes and assets to blob URLs", async () => {
     const xhtml = `<?xml version="1.0"?>
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head><link rel="stylesheet" type="text/css" href="style.css"/></head>
@@ -51,18 +51,18 @@ describe('rewritePageHtml', () => {
     const rewritten = await rewritePageHtml(
       xhtml,
       epubBook(),
-      'OEBPS/chapter1.xhtml',
+      "OEBPS/chapter1.xhtml",
       epubBook().pages,
     );
 
-    expect(rewritten.bodyClass).toBe('body');
-    expect(rewritten.lang).toBe('en');
-    expect(rewritten.stylesheetUrls).toEqual(['data:text/css,/*cached*/']);
-    expect(rewritten.html).toContain('/book/sample?page=2#sec');
-    expect(rewritten.html).toContain('data:image/png;base64,aa==');
+    expect(rewritten.bodyClass).toBe("body");
+    expect(rewritten.lang).toBe("en");
+    expect(rewritten.stylesheetUrls).toEqual(["data:text/css,/*cached*/"]);
+    expect(rewritten.html).toContain("/book/sample?page=2#sec");
+    expect(rewritten.html).toContain("data:image/png;base64,aa==");
   });
 
-  it('preserves page language from xml:lang / lang', async () => {
+  it("preserves page language from xml:lang / lang", async () => {
     const xhtml = `<?xml version="1.0"?>
 <html xmlns="http://www.w3.org/1999/xhtml" xml:lang="zh-Hans">
 <head></head>
@@ -71,25 +71,25 @@ describe('rewritePageHtml', () => {
     const rewritten = await rewritePageHtml(
       xhtml,
       epubBook(),
-      'OEBPS/chapter1.xhtml',
+      "OEBPS/chapter1.xhtml",
       epubBook().pages,
     );
 
-    expect(rewritten.lang).toBe('zh-Hans');
+    expect(rewritten.lang).toBe("zh-Hans");
   });
 });
 
-describe('documentLang', () => {
-  it('prefers body lang over html lang', () => {
+describe("documentLang", () => {
+  it("prefers body lang over html lang", () => {
     const doc = new DOMParser().parseFromString(
       `<html lang="en"><body lang="fr">x</body></html>`,
-      'text/html',
+      "text/html",
     );
-    expect(documentLang(doc)).toBe('fr');
+    expect(documentLang(doc)).toBe("fr");
   });
 
-  it('defaults to en when missing', () => {
-    const doc = new DOMParser().parseFromString(`<html><body>x</body></html>`, 'text/html');
-    expect(documentLang(doc)).toBe('en');
+  it("defaults to en when missing", () => {
+    const doc = new DOMParser().parseFromString(`<html><body>x</body></html>`, "text/html");
+    expect(documentLang(doc)).toBe("en");
   });
 });

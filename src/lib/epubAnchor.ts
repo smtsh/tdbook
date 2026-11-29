@@ -9,10 +9,10 @@ export function formatCharLocation(offset: number): string {
 
 /** Normalize router/location quirks such as a doubled leading `#`. */
 export function normalizeAnchorLocation(location: string): string {
-  if (!location) return '';
+  if (!location) return "";
   let value = location;
-  while (value.startsWith('##')) value = value.slice(1);
-  if (value && !value.startsWith('#')) value = `#${value}`;
+  while (value.startsWith("##")) value = value.slice(1);
+  if (value && !value.startsWith("#")) value = `#${value}`;
   return value;
 }
 
@@ -53,7 +53,7 @@ export function textPositionAtCharOffset(
 
 /** Top of the readable viewport (below a sticky app bar when present). */
 export function visibleReadingTop(host: Element): number {
-  const appBar = document.querySelector('.MuiAppBar-root');
+  const appBar = document.querySelector(".MuiAppBar-root");
   const barBottom = appBar?.getBoundingClientRect().bottom ?? 0;
   return Math.max(barBottom, host.getBoundingClientRect().top);
 }
@@ -89,7 +89,7 @@ function firstCharAtOrBelow(textNode: Text, viewportTop: number): number {
 }
 
 export function captureEpubAnchor(shadow: ShadowRoot, options?: { viewportTop?: number }): string {
-  const body = shadow.querySelector('body');
+  const body = shadow.querySelector("body");
   const host = shadow.host;
   if (!body || !host) return formatCharLocation(0);
 
@@ -126,7 +126,7 @@ export function captureEpubAnchor(shadow: ShadowRoot, options?: { viewportTop?: 
 
 /** Reader pages scroll `main.reader-scroll`; other pages use the viewport. */
 function scrollReadingBy(deltaY: number) {
-  const scroller = document.querySelector('main.reader-scroll');
+  const scroller = document.querySelector("main.reader-scroll");
   if (scroller instanceof HTMLElement) {
     scroller.scrollBy(0, deltaY);
     return;
@@ -135,7 +135,7 @@ function scrollReadingBy(deltaY: number) {
 }
 
 function scrollToCharOffset(shadow: ShadowRoot, offset: number) {
-  const body = shadow.querySelector('body');
+  const body = shadow.querySelector("body");
   if (!body) return;
   const position = textPositionAtCharOffset(body, offset);
   if (!position) return;
@@ -172,7 +172,7 @@ export function scrollEpubAnchor(shadow: ShadowRoot, location: string): void {
     return;
   }
 
-  const id = normalized.startsWith('#') ? normalized.slice(1) : normalized;
+  const id = normalized.startsWith("#") ? normalized.slice(1) : normalized;
   if (!id) return;
   shadow.getElementById(id)?.scrollIntoView();
 }
@@ -180,12 +180,12 @@ export function scrollEpubAnchor(shadow: ShadowRoot, location: string): void {
 export function captureReaderLocation(): string {
   const host = document.querySelector<HTMLElement>('[data-testid="epub-content"]');
   const shadow = host?.shadowRoot;
-  if (!shadow) return '';
+  if (!shadow) return "";
   return captureEpubAnchor(shadow);
 }
 
 /** Hash value for TanStack navigate (no leading `#`). */
 export function locationToRouterHash(location: string): string {
   const normalized = normalizeAnchorLocation(location);
-  return normalized.startsWith('#') ? normalized.slice(1) : normalized;
+  return normalized.startsWith("#") ? normalized.slice(1) : normalized;
 }

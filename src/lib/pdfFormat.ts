@@ -1,21 +1,21 @@
-import { type CacheProgress } from './cacheIngest';
+import { type CacheProgress } from "./cacheIngest";
 import {
   getBookCacheMeta,
   getCachedBlobUrl,
   peekBlobUrl,
   peekBlobUrlsForRelativePath,
   putFiles,
-} from './cacheStore';
-import type { PdfBookRecord } from './bookTypes';
-import type { BookConfig } from './catalog';
-import type { FormatAdapter, FormatSnapshot, PdfPageContent } from './formatAdapter';
-import { loadPdfDocument, renderPdfCover, unloadPdfDocument } from './pdfReader';
+} from "./cacheStore";
+import type { PdfBookRecord } from "./bookTypes";
+import type { BookConfig } from "./catalog";
+import type { FormatAdapter, FormatSnapshot, PdfPageContent } from "./formatAdapter";
+import { loadPdfDocument, renderPdfCover, unloadPdfDocument } from "./pdfReader";
 
 /** IndexedDB relative path for the cached PDF blob. */
-export const PDF_CACHE_FILE_KEY = '__pdf__';
+export const PDF_CACHE_FILE_KEY = "__pdf__";
 
 /** Snapshot cover rendered from page 1. */
-export const PDF_COVER_CACHE_FILE_KEY = '__cover__';
+export const PDF_COVER_CACHE_FILE_KEY = "__cover__";
 
 async function ingestPdf(
   sourceUrl: string,
@@ -93,10 +93,10 @@ async function openPdf(id: string, config: BookConfig): Promise<PdfBookRecord | 
 
     return {
       id,
-      type: 'pdf',
+      type: "pdf",
       title: config.title,
-      author: '',
-      description: '',
+      author: "",
+      description: "",
       sourceUrl: config.url,
       coverHref: null,
       coverUrl: await coverUrlForPdf(config.url),
@@ -109,7 +109,7 @@ async function openPdf(id: string, config: BookConfig): Promise<PdfBookRecord | 
 }
 
 export const pdfAdapter: FormatAdapter<PdfBookRecord, PdfPageContent> = {
-  type: 'pdf',
+  type: "pdf",
 
   ingest: ingestPdf,
   snapshot: snapshotPdf,
@@ -122,13 +122,13 @@ export const pdfAdapter: FormatAdapter<PdfBookRecord, PdfPageContent> = {
     return book.pageCount;
   },
 
-  async getPage(book, pageIndex): Promise<PdfPageContent | null> {
-    if (pageIndex < 0 || pageIndex >= book.pageCount) return null;
-    return {
-      type: 'pdf',
+  getPage(book, pageIndex): Promise<PdfPageContent | null> {
+    if (pageIndex < 0 || pageIndex >= book.pageCount) return Promise.resolve(null);
+    return Promise.resolve({
+      type: "pdf",
       pageNumber: pageIndex + 1,
       pdfUrl: book.pdfUrl,
-    };
+    });
   },
 
   onCacheCleared(sourceUrl) {

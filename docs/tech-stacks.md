@@ -28,7 +28,7 @@ Static single-page app, no backend. Versions are the ranges in `package.json`; c
 ## Language and tooling
 
 - **TypeScript 7** (`tsc -b` in `npm run build`): `strict`, `moduleResolution: bundler`, `verbatimModuleSyntax`, `erasableSyntaxOnly`, target ES2022. Configs: `tsconfig.json`, `tsconfig.app.json`, `tsconfig.node.json`.
-- **oxlint** + **oxfmt** with shared presets from `@mengtaoxin/oxc-config` (`oxlint.config.ts`, `oxfmt.config.ts`).
+- **oxlint** + **oxfmt** with shared presets from `@smtsh/oxc-config` (`oxlint.config.ts`, `oxfmt.config.ts`).
 - ES modules throughout (`"type": "module"`).
 
 ## Testing

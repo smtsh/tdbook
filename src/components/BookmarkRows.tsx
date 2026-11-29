@@ -1,19 +1,19 @@
 /* oxlint-disable react/only-export-components -- exports row factory used by Menu/List shells */
-import BookmarkAddOutlinedIcon from '@mui/icons-material/BookmarkAddOutlined';
-import BookmarkIcon from '@mui/icons-material/Bookmark';
-import EditOutlinedIcon from '@mui/icons-material/EditOutlined';
-import HistoryIcon from '@mui/icons-material/History';
-import Divider from '@mui/material/Divider';
-import IconButton from '@mui/material/IconButton';
-import ListItemButton from '@mui/material/ListItemButton';
-import ListItemIcon from '@mui/material/ListItemIcon';
-import ListItemText from '@mui/material/ListItemText';
-import ListSubheader from '@mui/material/ListSubheader';
-import MenuItem from '@mui/material/MenuItem';
-import type { TFunction } from 'i18next';
-import type { ReactNode } from 'react';
-import type { ReaderBookmarksState } from '@/hooks/useReaderBookmarks';
-import { type Bookmark, formatBookmarkTime } from '@/lib/bookmarks';
+import BookmarkAddOutlinedIcon from "@mui/icons-material/BookmarkAddOutlined";
+import BookmarkIcon from "@mui/icons-material/Bookmark";
+import EditOutlinedIcon from "@mui/icons-material/EditOutlined";
+import HistoryIcon from "@mui/icons-material/History";
+import Divider from "@mui/material/Divider";
+import IconButton from "@mui/material/IconButton";
+import ListItemButton from "@mui/material/ListItemButton";
+import ListItemIcon from "@mui/material/ListItemIcon";
+import ListItemText from "@mui/material/ListItemText";
+import ListSubheader from "@mui/material/ListSubheader";
+import MenuItem from "@mui/material/MenuItem";
+import type { TFunction } from "i18next";
+import type { ReactNode } from "react";
+import type { ReaderBookmarksState } from "@/hooks/useReaderBookmarks";
+import { type Bookmark, formatBookmarkTime } from "@/lib/bookmarks";
 
 type RowProps = {
   inMenu: boolean;
@@ -42,7 +42,7 @@ export function bookmarkRows(
   locale: string,
 ): ReactNode[] {
   const { now, groups, saveCurrent, jump, edit } = state;
-  const subheaderSx = { lineHeight: '32px', bgcolor: 'transparent', pl: inMenu ? 2 : 4 };
+  const subheaderSx = { lineHeight: "32px", bgcolor: "transparent", pl: inMenu ? 2 : 4 };
 
   function item(bookmark: Bookmark) {
     const isNamed = bookmark.name !== undefined;
@@ -58,12 +58,12 @@ export function bookmarkRows(
         </ListItemIcon>
         <ListItemText
           primary={bookmark.name ?? formatBookmarkTime(bookmark.savedAt, now, locale)}
-          secondary={t('bookmarks.page', { page: bookmark.page })}
+          secondary={t("bookmarks.page", { page: bookmark.page })}
         />
         <IconButton
           edge="end"
           size="small"
-          aria-label={t('bookmarks.edit')}
+          aria-label={t("bookmarks.edit")}
           data-testid={`bookmark-edit-${bookmark.id}`}
           sx={{ ml: 1 }}
           onMouseDown={(event) => event.stopPropagation()}
@@ -80,12 +80,12 @@ export function bookmarkRows(
 
   const rows: ReactNode[] = [
     <BookmarkRow key="save" inMenu={inMenu} testId="bookmark-save" onClick={saveCurrent}>
-      <ListItemIcon sx={{ color: 'primary.main' }}>
+      <ListItemIcon sx={{ color: "primary.main" }}>
         <BookmarkAddOutlinedIcon fontSize="small" />
       </ListItemIcon>
       <ListItemText
-        primary={t('bookmarks.save')}
-        slotProps={{ primary: { sx: { color: 'primary.main', fontWeight: 600 } } }}
+        primary={t("bookmarks.save")}
+        slotProps={{ primary: { sx: { color: "primary.main", fontWeight: 600 } } }}
       />
     </BookmarkRow>,
     <Divider key="save-divider" />,
@@ -94,7 +94,7 @@ export function bookmarkRows(
   if (groups.named.length === 0 && groups.recent.length === 0) {
     rows.push(
       <BookmarkRow key="empty" inMenu={inMenu} testId="bookmark-empty" disabled>
-        <ListItemText primary={t('bookmarks.empty')} />
+        <ListItemText primary={t("bookmarks.empty")} />
       </BookmarkRow>,
     );
     return rows;
@@ -102,7 +102,7 @@ export function bookmarkRows(
   if (groups.named.length > 0) {
     rows.push(
       <ListSubheader key="named" disableSticky sx={subheaderSx}>
-        {t('bookmarks.named')}
+        {t("bookmarks.named")}
       </ListSubheader>,
       ...groups.named.map(item),
     );
@@ -110,7 +110,7 @@ export function bookmarkRows(
   if (groups.recent.length > 0) {
     rows.push(
       <ListSubheader key="recent" disableSticky sx={subheaderSx}>
-        {t('bookmarks.recent')}
+        {t("bookmarks.recent")}
       </ListSubheader>,
       ...groups.recent.map(item),
     );

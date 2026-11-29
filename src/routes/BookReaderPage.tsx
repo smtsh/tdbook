@@ -1,11 +1,11 @@
-import Alert from '@mui/material/Alert';
-import Container from '@mui/material/Container';
-import LinearProgress from '@mui/material/LinearProgress';
-import Typography from '@mui/material/Typography';
-import { useState } from 'react';
-import { FormatReaderPane } from '@/components/FormatReaderPane';
-import { showPaintProgress, usesPaintGate } from '@/components/formatTraits';
-import { useBookReader } from '@/hooks/useBookReader';
+import Alert from "@mui/material/Alert";
+import Container from "@mui/material/Container";
+import LinearProgress from "@mui/material/LinearProgress";
+import Typography from "@mui/material/Typography";
+import { useState } from "react";
+import { FormatReaderPane } from "@/components/FormatReaderPane";
+import { showPaintProgress, usesPaintGate } from "@/components/formatTraits";
+import { useBookReader } from "@/hooks/useBookReader";
 
 export function BookReaderPage() {
   const {
@@ -48,7 +48,7 @@ export function BookReaderPage() {
             {progressLabel}
           </Typography>
           <LinearProgress
-            variant={cacheProgress?.total ? 'determinate' : 'indeterminate'}
+            variant={cacheProgress?.total ? "determinate" : "indeterminate"}
             value={
               cacheProgress?.total
                 ? Math.min(100, (cacheProgress.loaded / cacheProgress.total) * 100)
@@ -67,7 +67,7 @@ export function BookReaderPage() {
         <FormatReaderPane
           bookId={id}
           content={pageContent}
-          hash={hash ?? ''}
+          hash={hash ?? ""}
           page={page}
           totalPages={totalPages}
           prevPage={prevPage}

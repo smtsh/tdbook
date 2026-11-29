@@ -1,21 +1,21 @@
-import { useParams, useRouterState } from '@tanstack/react-router';
-import { useEffect, useState } from 'react';
-import { useTranslation } from 'react-i18next';
-import { TdLog } from 'tdkit';
-import { translateError } from '@/i18n';
-import { getBook } from '@/lib/bookService';
-import { bookPageCount, type BookRecord } from '@/lib/bookTypes';
-import type { CacheProgress } from '@/lib/cacheIngest';
-import { reportFailure } from '@/lib/reportFailure';
-import { useRecentReadsStore } from '@/stores/recentReadsStore';
+import { useParams, useRouterState } from "@tanstack/react-router";
+import { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
+import { TdLog } from "tdkit";
+import { translateError } from "@/i18n";
+import { getBook } from "@/lib/bookService";
+import { bookPageCount, type BookRecord } from "@/lib/bookTypes";
+import type { CacheProgress } from "@/lib/cacheIngest";
+import { reportFailure } from "@/lib/reportFailure";
+import { useRecentReadsStore } from "@/stores/recentReadsStore";
 
 export function useBookSession() {
   const { t } = useTranslation();
-  const { id } = useParams({ from: '/book/$id' });
+  const { id } = useParams({ from: "/book/$id" });
 
   const [book, setBook] = useState<BookRecord | null>(null);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState('');
+  const [error, setError] = useState("");
   const [cacheProgress, setCacheProgress] = useState<CacheProgress | null>(null);
 
   useEffect(() => {
@@ -23,9 +23,9 @@ export function useBookSession() {
 
     async function load() {
       setLoading(true);
-      setError('');
+      setError("");
       setBook(null);
-      setCacheProgress({ phase: 'download', loaded: 0, total: null });
+      setCacheProgress({ phase: "download", loaded: 0, total: null });
 
       try {
         const nextBook = await getBook(id, (progress) => {
@@ -36,7 +36,7 @@ export function useBookSession() {
 
         const pages = nextBook ? bookPageCount(nextBook) : 0;
         if (!nextBook || pages === 0) {
-          setError(t('reader.notFound'));
+          setError(t("reader.notFound"));
           return;
         }
 
@@ -53,7 +53,7 @@ export function useBookSession() {
         const message = `Failed to open book id=${id}: ${detail}`;
         reportFailure(message);
         void TdLog.error(message);
-        setError(translateError(err, 'reader.loadFailed'));
+        setError(translateError(err, "reader.loadFailed"));
       } finally {
         if (!cancelled) setLoading(false);
       }

@@ -1,9 +1,9 @@
-import ChevronLeftIcon from '@mui/icons-material/ChevronLeft';
-import ChevronRightIcon from '@mui/icons-material/ChevronRight';
-import Box from '@mui/material/Box';
-import IconButton from '@mui/material/IconButton';
-import Typography from '@mui/material/Typography';
-import { useTranslation } from 'react-i18next';
+import ChevronLeftIcon from "@mui/icons-material/ChevronLeft";
+import ChevronRightIcon from "@mui/icons-material/ChevronRight";
+import Box from "@mui/material/Box";
+import IconButton from "@mui/material/IconButton";
+import Typography from "@mui/material/Typography";
+import { useTranslation } from "react-i18next";
 
 type ReaderPagerProps = {
   page: number;
@@ -27,10 +27,10 @@ export function ReaderPager({
   return (
     <Box
       sx={{
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'space-between',
-        mx: 'auto',
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "space-between",
+        mx: "auto",
         mt: 2,
         maxWidth: wide ? 900 : 720,
       }}
@@ -39,19 +39,19 @@ export function ReaderPager({
         color="primary"
         size="large"
         disabled={prevPage == null}
-        aria-label={t('reader.prevPage')}
+        aria-label={t("reader.prevPage")}
         onClick={() => prevPage != null && onGo(prevPage)}
       >
         <ChevronLeftIcon />
       </IconButton>
       <Typography variant="body2" color="text.secondary">
-        {t('reader.pageOf', { page, total: totalPages })}
+        {t("reader.pageOf", { page, total: totalPages })}
       </Typography>
       <IconButton
         color="primary"
         size="large"
         disabled={nextPage == null}
-        aria-label={t('reader.nextPage')}
+        aria-label={t("reader.nextPage")}
         onClick={() => nextPage != null && onGo(nextPage)}
       >
         <ChevronRightIcon />

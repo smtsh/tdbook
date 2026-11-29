@@ -1,6 +1,6 @@
-import 'fake-indexeddb/auto';
-import { Blob as NodeBlob, File as NodeFile } from 'node:buffer';
-import { URL as NodeURL } from 'node:url';
+import "fake-indexeddb/auto";
+import { Blob as NodeBlob, File as NodeFile } from "node:buffer";
+import { URL as NodeURL } from "node:url";
 
 // jsdom's Blob is not structured-cloneable into fake-indexeddb reliably.
 globalThis.Blob = NodeBlob as unknown as typeof globalThis.Blob;
@@ -12,7 +12,7 @@ URL.createObjectURL = NodeURL.createObjectURL.bind(NodeURL) as typeof URL.create
 URL.revokeObjectURL = NodeURL.revokeObjectURL.bind(NodeURL) as typeof URL.revokeObjectURL;
 
 // jsdom omits Range#getBoundingClientRect; stub so tests can spy on it.
-if (typeof Range !== 'undefined' && typeof Range.prototype.getBoundingClientRect !== 'function') {
+if (typeof Range !== "undefined" && typeof Range.prototype.getBoundingClientRect !== "function") {
   Range.prototype.getBoundingClientRect = function getBoundingClientRect(): DOMRect {
     return {
       x: 0,
@@ -31,7 +31,7 @@ if (typeof Range !== 'undefined' && typeof Range.prototype.getBoundingClientRect
 }
 
 // jsdom omits Element#scrollBy; stub a no-op so tests can spy on scroll containers.
-if (typeof Element !== 'undefined' && typeof Element.prototype.scrollBy !== 'function') {
+if (typeof Element !== "undefined" && typeof Element.prototype.scrollBy !== "function") {
   Element.prototype.scrollBy = function scrollBy(): void {
     // Layout/scrolling is not implemented in jsdom.
   };
@@ -55,7 +55,7 @@ function createMemoryStorage(): Storage {
       return map.has(key) ? map.get(key)! : null;
     },
     setItem(key: string, value: string) {
-      map.set(String(key), String(value));
+      map.set(key, value);
     },
     removeItem(key: string) {
       map.delete(key);
@@ -66,26 +66,26 @@ function createMemoryStorage(): Storage {
   };
 }
 
-Object.defineProperty(globalThis, 'localStorage', {
+Object.defineProperty(globalThis, "localStorage", {
   configurable: true,
   enumerable: true,
   writable: true,
   value: createMemoryStorage(),
 });
-Object.defineProperty(globalThis, 'sessionStorage', {
+Object.defineProperty(globalThis, "sessionStorage", {
   configurable: true,
   enumerable: true,
   writable: true,
   value: createMemoryStorage(),
 });
-if (typeof window !== 'undefined') {
-  Object.defineProperty(window, 'localStorage', {
+if (typeof window !== "undefined") {
+  Object.defineProperty(window, "localStorage", {
     configurable: true,
     enumerable: true,
     writable: true,
     value: globalThis.localStorage,
   });
-  Object.defineProperty(window, 'sessionStorage', {
+  Object.defineProperty(window, "sessionStorage", {
     configurable: true,
     enumerable: true,
     writable: true,

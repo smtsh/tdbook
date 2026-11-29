@@ -1,11 +1,11 @@
-import { type CacheProgress } from './cacheIngest';
-import { getCachedBlobUrl, readCachedText } from './cacheStore';
-import type { EpubBookRecord } from './bookTypes';
-import type { BookConfig } from './catalog';
-import { extractEpubToCache } from './epubIngest';
-import { parseCachedEpubPackage } from './epubPackage';
-import type { EpubPageContent, FormatAdapter, FormatSnapshot } from './formatAdapter';
-import { rewritePageHtml } from './rewriteHtml';
+import { type CacheProgress } from "./cacheIngest";
+import { getCachedBlobUrl, readCachedText } from "./cacheStore";
+import type { EpubBookRecord } from "./bookTypes";
+import type { BookConfig } from "./catalog";
+import { extractEpubToCache } from "./epubIngest";
+import { parseCachedEpubPackage } from "./epubPackage";
+import type { EpubPageContent, FormatAdapter, FormatSnapshot } from "./formatAdapter";
+import { rewritePageHtml } from "./rewriteHtml";
 
 async function ingestEpub(
   sourceUrl: string,
@@ -16,7 +16,7 @@ async function ingestEpub(
 }
 
 async function snapshotEpub(sourceUrl: string): Promise<FormatSnapshot | null> {
-  const parsed = await parseCachedEpubPackage(sourceUrl, '');
+  const parsed = await parseCachedEpubPackage(sourceUrl, "");
   if (!parsed) return null;
   return {
     pageCount: parsed.pages.length,
@@ -34,7 +34,7 @@ async function openEpub(id: string, config: BookConfig): Promise<EpubBookRecord 
 
   return {
     id,
-    type: 'epub',
+    type: "epub",
     title: parsed.title,
     author: parsed.author,
     description: parsed.description,
@@ -54,7 +54,7 @@ async function readPageSource(book: EpubBookRecord, pageIndex: number) {
 }
 
 export const epubAdapter: FormatAdapter<EpubBookRecord, EpubPageContent> = {
-  type: 'epub',
+  type: "epub",
 
   ingest: ingestEpub,
   snapshot: snapshotEpub,
@@ -73,6 +73,6 @@ export const epubAdapter: FormatAdapter<EpubBookRecord, EpubPageContent> = {
     const current = book.pages[pageIndex];
     if (!current) return null;
     const rewritten = await rewritePageHtml(source, book, current.href, book.pages);
-    return { type: 'epub', rewritten };
+    return { type: "epub", rewritten };
   },
 };

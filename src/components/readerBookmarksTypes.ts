@@ -1,4 +1,4 @@
-export type BookmarkNoticeType = 'success' | 'error';
+export type BookmarkNoticeType = "success" | "error";
 
 export type ReaderBookmarksProps = {
   bookId: string;

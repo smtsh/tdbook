@@ -20,6 +20,7 @@ npm run test:coverage                      # + V8 coverage (terminal summary, co
 ```
 
 - Config: `vitest.config.ts`. Collected files are `src/**/*.test.ts`, so `e2e/*.spec.ts` never runs under Vitest.
+- Unit tests and `src/test/` are part of `tsconfig.app.json`, so `npm run type-check` covers them and type-aware oxlint can resolve `@/` imports there.
 - Environment: jsdom (DOMParser does not fetch linked stylesheets).
 - Shared setup: `src/test/setup.ts` loads `fake-indexeddb/auto`, swaps in Node's `Blob` / `File` (and matching `URL.createObjectURL`), stubs missing jsdom APIs (`Range#getBoundingClientRect`, `Element#scrollBy`), and installs Map-backed `localStorage` / `sessionStorage` so `vi.spyOn(localStorage, …)` works. Put new global setup there, not in individual tests.
 - Coverage is measured for `src/lib/**` only; routes and components are covered by e2e.

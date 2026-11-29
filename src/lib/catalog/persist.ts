@@ -1,6 +1,6 @@
-import type { BookConfig, PersistedBookConfigs } from './types';
+import type { BookConfig, PersistedBookConfigs } from "./types";
 
-const CONFIGS_CACHE_KEY = 'books.configsCache';
+const CONFIGS_CACHE_KEY = "books.configsCache";
 
 /** Last successfully downloaded catalog (any URL), or null if none / unreadable. */
 export function getPersistedBookConfigs(): PersistedBookConfigs | null {
@@ -8,7 +8,7 @@ export function getPersistedBookConfigs(): PersistedBookConfigs | null {
     const raw = localStorage.getItem(CONFIGS_CACHE_KEY);
     if (!raw) return null;
     const parsed = JSON.parse(raw) as Partial<PersistedBookConfigs>;
-    if (typeof parsed.url !== 'string' || !Array.isArray(parsed.books)) {
+    if (typeof parsed.url !== "string" || !Array.isArray(parsed.books)) {
       return null;
     }
     return { url: parsed.url, books: parsed.books };

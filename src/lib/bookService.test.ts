@@ -1,44 +1,52 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { getBook, listBooks } from '@/lib/bookService';
-import { invalidateBookConfigsCache } from '@/lib/catalog';
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { getBook, listBooks } from "@/lib/bookService";
+import { invalidateBookConfigsCache } from "@/lib/catalog";
 import {
   clearAllCacheRecords,
   getBookCacheMeta,
   putFiles,
   putMeta,
   resetBlobUrlCacheForTests,
-} from '@/lib/cacheStore';
-import * as epubPackage from '@/lib/epubPackage';
-import { getConfigsUrl } from '@/lib/settings';
+} from "@/lib/cacheStore";
+import * as epubPackage from "@/lib/epubPackage";
+import { getConfigsUrl } from "@/lib/settings";
+
+function requestUrl(input: RequestInfo | URL): string {
+  if (typeof input === "string") return input;
+  if (input instanceof URL) return input.href;
+  return input.url;
+}
 
 const catalog = {
   books: [
     {
-      id: 'sample-epub',
-      title: 'Sample EPUB',
-      type: 'epub',
-      url: 'https://example.com/sample.epub',
+      id: "sample-epub",
+      title: "Sample EPUB",
+      type: "epub",
+      url: "https://example.com/sample.epub",
     },
   ],
 };
 
-describe('listBooks / getBook cache snapshot', () => {
+describe("listBooks / getBook cache snapshot", () => {
   beforeEach(async () => {
     localStorage.clear();
     resetBlobUrlCacheForTests();
     await clearAllCacheRecords();
     invalidateBookConfigsCache();
     vi.stubGlobal(
-      'fetch',
-      vi.fn(async (input: RequestInfo | URL) => {
-        const url = String(input);
-        if (url.endsWith('/configs.json') || url === '/configs.json') {
-          return new Response(JSON.stringify(catalog), {
-            status: 200,
-            headers: { 'Content-Type': 'application/json' },
-          });
+      "fetch",
+      vi.fn((input: RequestInfo | URL) => {
+        const url = requestUrl(input);
+        if (url.endsWith("/configs.json") || url === "/configs.json") {
+          return Promise.resolve(
+            new Response(JSON.stringify(catalog), {
+              status: 200,
+              headers: { "Content-Type": "application/json" },
+            }),
+          );
         }
-        return new Response('missing', { status: 404 });
+        return Promise.resolve(new Response("missing", { status: 404 }));
       }),
     );
   });
@@ -49,22 +57,22 @@ describe('listBooks / getBook cache snapshot', () => {
     vi.restoreAllMocks();
   });
 
-  it('uses stored coverPath on the list without parsing OPF', async () => {
-    const sourceUrl = 'https://example.com/sample.epub';
+  it("uses stored coverPath on the list without parsing OPF", async () => {
+    const sourceUrl = "https://example.com/sample.epub";
     await putFiles(sourceUrl, [
-      { relativePath: 'OEBPS/cover.png', blob: new Blob([new Uint8Array([1, 2])]) },
+      { relativePath: "OEBPS/cover.png", blob: new Blob([new Uint8Array([1, 2])]) },
     ]);
     await putMeta({
       sourceUrl,
-      type: 'epub',
-      id: 'sample-epub',
-      status: 'ready',
+      type: "epub",
+      id: "sample-epub",
+      status: "ready",
       downloadedAt: Date.now(),
       pageCount: 1,
-      coverPath: 'OEBPS/cover.png',
+      coverPath: "OEBPS/cover.png",
     });
 
-    const parse = vi.spyOn(epubPackage, 'parseCachedEpubPackage');
+    const parse = vi.spyOn(epubPackage, "parseCachedEpubPackage");
     const { books } = await listBooks();
     expect(parse).not.toHaveBeenCalled();
     expect(books[0]?.cached).toBe(true);
@@ -74,11 +82,11 @@ describe('listBooks / getBook cache snapshot', () => {
     expect(fetch).toHaveBeenCalledTimes(1);
   });
 
-  it('backfills snapshot meta when coverPath is missing', async () => {
-    const sourceUrl = 'https://example.com/sample.epub';
+  it("backfills snapshot meta when coverPath is missing", async () => {
+    const sourceUrl = "https://example.com/sample.epub";
     await putFiles(sourceUrl, [
       {
-        relativePath: 'META-INF/container.xml',
+        relativePath: "META-INF/container.xml",
         blob: new Blob([
           `<?xml version="1.0"?>
 <container version="1.0" xmlns="urn:oasis:names:tc:opendocument:xmlns:container">
@@ -89,7 +97,7 @@ describe('listBooks / getBook cache snapshot', () => {
         ]),
       },
       {
-        relativePath: 'content.opf',
+        relativePath: "content.opf",
         blob: new Blob([
           `<?xml version="1.0"?>
 <package version="3.0" xmlns="http://www.idpf.org/2007/opf">
@@ -106,73 +114,71 @@ describe('listBooks / getBook cache snapshot', () => {
         ]),
       },
       {
-        relativePath: 'c1.xhtml',
-        blob: new Blob(['<html><body>Hi</body></html>']),
+        relativePath: "c1.xhtml",
+        blob: new Blob(["<html><body>Hi</body></html>"]),
       },
       {
-        relativePath: 'cover.png',
+        relativePath: "cover.png",
         blob: new Blob([new Uint8Array([137, 80, 78, 71])]),
       },
     ]);
     await putMeta({
       sourceUrl,
-      type: 'epub',
-      id: 'sample-epub',
-      status: 'ready',
+      type: "epub",
+      id: "sample-epub",
+      status: "ready",
       downloadedAt: Date.now(),
     });
 
     const { books } = await listBooks();
     expect(books[0]?.coverUrl).toMatch(/^blob:/);
     const meta = await getBookCacheMeta(sourceUrl);
-    expect(meta?.coverPath).toBe('cover.png');
+    expect(meta?.coverPath).toBe("cover.png");
     expect(meta?.pageCount).toBe(1);
   });
 
-  it('returns null from getBook for an unknown id', async () => {
-    expect(await getBook('missing-id')).toBeNull();
+  it("returns null from getBook for an unknown id", async () => {
+    expect(await getBook("missing-id")).toBeNull();
   });
 
-  it('opens a book added remotely after the persisted catalog was saved', async () => {
+  it("opens a book added remotely after the persisted catalog was saved", async () => {
     await putCachedSampleEpub();
-    localStorage.setItem('books.configsCache', JSON.stringify({ url: getConfigsUrl(), books: [] }));
+    localStorage.setItem("books.configsCache", JSON.stringify({ url: getConfigsUrl(), books: [] }));
 
-    const book = await getBook('sample-epub');
-    expect(book?.id).toBe('sample-epub');
+    const book = await getBook("sample-epub");
+    expect(book?.id).toBe("sample-epub");
   });
 
-  it('lists and opens a cached book when the network is unavailable', async () => {
+  it("lists and opens a cached book when the network is unavailable", async () => {
     await putCachedSampleEpub();
 
     // Warm the durable catalog cache, then go offline with a fresh in-memory cache.
     await listBooks();
     invalidateBookConfigsCache();
-    vi.stubGlobal('navigator', { onLine: false });
+    vi.stubGlobal("navigator", { onLine: false });
     vi.stubGlobal(
-      'fetch',
-      vi.fn(async () => {
-        throw new Error('offline');
-      }),
+      "fetch",
+      vi.fn(() => Promise.reject(new Error("offline"))),
     );
 
     const listed = await listBooks();
-    expect(listed.books.map((b) => b.id)).toEqual(['sample-epub']);
+    expect(listed.books.map((b) => b.id)).toEqual(["sample-epub"]);
     expect(listed.books[0]?.cached).toBe(true);
 
-    const book = await getBook('sample-epub');
-    expect(book?.id).toBe('sample-epub');
-    expect(book?.type).toBe('epub');
-    if (book?.type === 'epub') {
+    const book = await getBook("sample-epub");
+    expect(book?.id).toBe("sample-epub");
+    expect(book?.type).toBe("epub");
+    if (book?.type === "epub") {
       expect(book.pages).toHaveLength(1);
     }
   });
 });
 
 async function putCachedSampleEpub() {
-  const sourceUrl = 'https://example.com/sample.epub';
+  const sourceUrl = "https://example.com/sample.epub";
   await putFiles(sourceUrl, [
     {
-      relativePath: 'META-INF/container.xml',
+      relativePath: "META-INF/container.xml",
       blob: new Blob([
         `<?xml version="1.0"?>
 <container version="1.0" xmlns="urn:oasis:names:tc:opendocument:xmlns:container">
@@ -183,7 +189,7 @@ async function putCachedSampleEpub() {
       ]),
     },
     {
-      relativePath: 'content.opf',
+      relativePath: "content.opf",
       blob: new Blob([
         `<?xml version="1.0"?>
 <package version="3.0" xmlns="http://www.idpf.org/2007/opf">
@@ -198,15 +204,15 @@ async function putCachedSampleEpub() {
       ]),
     },
     {
-      relativePath: 'c1.xhtml',
-      blob: new Blob(['<html><body>Cached page</body></html>']),
+      relativePath: "c1.xhtml",
+      blob: new Blob(["<html><body>Cached page</body></html>"]),
     },
   ]);
   await putMeta({
     sourceUrl,
-    type: 'epub',
-    id: 'sample-epub',
-    status: 'ready',
+    type: "epub",
+    id: "sample-epub",
+    status: "ready",
     downloadedAt: Date.now(),
     pageCount: 1,
     coverPath: null,

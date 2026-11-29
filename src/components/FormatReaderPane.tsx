@@ -1,17 +1,17 @@
-import Box from '@mui/material/Box';
-import Typography from '@mui/material/Typography';
-import type { ComponentType } from 'react';
-import { useTranslation } from 'react-i18next';
-import { EpubFormatPane, PdfFormatPane, type FormatPaneProps } from '@/components/formatPanes';
-import { pagerWide } from '@/components/formatTraits';
-import { PdfMarginTightenControl } from '@/components/PdfMarginTightenControl';
-import { ReaderPager } from '@/components/ReaderPager';
-import { useReaderSwipe } from '@/hooks/useReaderSwipe';
-import type { PageContent } from '@/lib/formatAdapter';
-import '@/lib/pdfTextLayer.css';
+import Box from "@mui/material/Box";
+import Typography from "@mui/material/Typography";
+import type { ComponentType } from "react";
+import { useTranslation } from "react-i18next";
+import { EpubFormatPane, PdfFormatPane, type FormatPaneProps } from "@/components/formatPanes";
+import { pagerWide } from "@/components/formatTraits";
+import { PdfMarginTightenControl } from "@/components/PdfMarginTightenControl";
+import { ReaderPager } from "@/components/ReaderPager";
+import { useReaderSwipe } from "@/hooks/useReaderSwipe";
+import type { PageContent } from "@/lib/formatAdapter";
+import "@/lib/pdfTextLayer.css";
 
 const formatPanes: {
-  [K in PageContent['type']]: ComponentType<FormatPaneProps>;
+  [K in PageContent["type"]]: ComponentType<FormatPaneProps>;
 } = {
   epub: EpubFormatPane,
   pdf: PdfFormatPane,
@@ -46,8 +46,8 @@ export function FormatReaderPane({
   const Pane = formatPanes[content.type];
   const { swipeBind } = useReaderSwipe({
     onSwipe: (direction) => {
-      if (direction === 'prev' && prevPage != null) onGo(prevPage);
-      if (direction === 'next' && nextPage != null) onGo(nextPage);
+      if (direction === "prev" && prevPage != null) onGo(prevPage);
+      if (direction === "next" && nextPage != null) onGo(nextPage);
     },
   });
 
@@ -58,10 +58,10 @@ export function FormatReaderPane({
       </Box>
       {awaitingPaint ? (
         <Typography align="center" color="text.secondary" sx={{ mt: 2 }}>
-          {t('reader.rendering')}
+          {t("reader.rendering")}
         </Typography>
       ) : null}
-      {content.type === 'pdf' ? <PdfMarginTightenControl bookId={bookId} /> : null}
+      {content.type === "pdf" ? <PdfMarginTightenControl bookId={bookId} /> : null}
       <ReaderPager
         wide={pagerWide(content.type)}
         page={page}

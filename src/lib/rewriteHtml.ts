@@ -1,6 +1,6 @@
-import { getCachedBlobUrl } from './cacheStore';
-import type { BookPage, EpubBookRecord } from './bookTypes';
-import { normalizeEpubPath, resolveEpubAssetPath } from './paths';
+import { getCachedBlobUrl } from "./cacheStore";
+import type { BookPage, EpubBookRecord } from "./bookTypes";
+import { normalizeEpubPath, resolveEpubAssetPath } from "./paths";
 
 export type RewrittenPage = {
   html: string;
@@ -13,28 +13,28 @@ export type RewrittenPage = {
 };
 
 const EXTERNAL_HREF = /^(?:[a-z][a-z0-9+.-]*:|\/\/|#)/i;
-const XML_NS = 'http://www.w3.org/XML/1998/namespace';
+const XML_NS = "http://www.w3.org/XML/1998/namespace";
 
 function elementLang(el: Element | null | undefined): string {
-  if (!el) return '';
+  if (!el) return "";
   return (
-    el.getAttributeNS(XML_NS, 'lang')?.trim() ||
-    el.getAttribute('xml:lang')?.trim() ||
-    el.getAttribute('lang')?.trim() ||
-    ''
+    el.getAttributeNS(XML_NS, "lang")?.trim() ||
+    el.getAttribute("xml:lang")?.trim() ||
+    el.getAttribute("lang")?.trim() ||
+    ""
   );
 }
 
 /** Prefer body, then root; default en so UI locale never leaks in. */
 export function documentLang(doc: Document): string {
-  const body = doc.body ?? doc.querySelector('body');
-  return elementLang(body) || elementLang(doc.documentElement) || 'en';
+  const body = doc.body ?? doc.querySelector("body");
+  return elementLang(body) || elementLang(doc.documentElement) || "en";
 }
 
 function splitHash(href: string) {
-  const hashIndex = href.indexOf('#');
-  if (hashIndex === -1) return { pathname: href, hash: '' };
-  if (hashIndex === 0) return { pathname: '', hash: href };
+  const hashIndex = href.indexOf("#");
+  if (hashIndex === -1) return { pathname: href, hash: "" };
+  if (hashIndex === 0) return { pathname: "", hash: href };
   return {
     pathname: href.slice(0, hashIndex),
     hash: href.slice(hashIndex),
@@ -63,10 +63,10 @@ export async function rewritePageHtml(
     pages.map((page, index) => [normalizeEpubHref(page.href), index + 1]),
   );
 
-  const doc = new DOMParser().parseFromString(xhtml, 'application/xhtml+xml');
-  const parseError = doc.querySelector('parsererror');
+  const doc = new DOMParser().parseFromString(xhtml, "application/xhtml+xml");
+  const parseError = doc.querySelector("parsererror");
   if (parseError) {
-    const htmlDoc = new DOMParser().parseFromString(xhtml, 'text/html');
+    const htmlDoc = new DOMParser().parseFromString(xhtml, "text/html");
     return rewriteFromDocument(htmlDoc, book, pageHref, pagesByHref);
   }
 
@@ -103,27 +103,27 @@ async function rewriteFromDocument(
 ): Promise<RewrittenPage> {
   const stylesheetPaths: string[] = [];
   doc.querySelectorAll("link[rel='stylesheet']").forEach((element) => {
-    const href = element.getAttribute('href');
-    const type = element.getAttribute('type') ?? '';
+    const href = element.getAttribute("href");
+    const type = element.getAttribute("type") ?? "";
     if (!href || EXTERNAL_HREF.test(href)) return;
-    if (type && type !== 'text/css' && !type.includes('css')) return;
+    if (type && type !== "text/css" && !type.includes("css")) return;
     stylesheetPaths.push(resolveEpubAssetPath(pageHref, href));
   });
 
   const inlineStyles: string[] = [];
-  doc.querySelectorAll('head style').forEach((element) => {
+  doc.querySelectorAll("head style").forEach((element) => {
     const css = element.textContent;
     if (css?.trim()) inlineStyles.push(css);
   });
 
   const targets: Array<{ element: Element; attribute: string }> = [
-    ...Array.from(doc.querySelectorAll('a[href], link[href]'), (element) => ({
+    ...Array.from(doc.querySelectorAll("a[href], link[href]"), (element) => ({
       element,
-      attribute: 'href',
+      attribute: "href",
     })),
-    ...Array.from(doc.querySelectorAll('[src]'), (element) => ({ element, attribute: 'src' })),
-    ...Array.from(doc.querySelectorAll('image')).flatMap((element) =>
-      ['href', 'xlink:href'].map((attribute) => ({ element, attribute })),
+    ...Array.from(doc.querySelectorAll("[src]"), (element) => ({ element, attribute: "src" })),
+    ...Array.from(doc.querySelectorAll("image")).flatMap((element) =>
+      ["href", "xlink:href"].map((attribute) => ({ element, attribute })),
     ),
   ];
 
@@ -140,10 +140,10 @@ async function rewriteFromDocument(
   ]);
   const stylesheetUrls = resolvedStylesheetUrls.filter((url): url is string => Boolean(url));
 
-  const body = doc.body ?? doc.querySelector('body');
+  const body = doc.body ?? doc.querySelector("body");
   return {
-    html: body?.innerHTML ?? '',
-    bodyClass: body?.getAttribute('class') ?? '',
+    html: body?.innerHTML ?? "",
+    bodyClass: body?.getAttribute("class") ?? "",
     lang: documentLang(doc),
     stylesheetUrls,
     inlineStyles,

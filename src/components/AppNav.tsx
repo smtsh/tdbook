@@ -1,25 +1,25 @@
-import BookmarkBorderOutlinedIcon from '@mui/icons-material/BookmarkBorderOutlined';
-import FeedbackOutlinedIcon from '@mui/icons-material/FeedbackOutlined';
-import MenuIcon from '@mui/icons-material/Menu';
-import MoreHorizOutlinedIcon from '@mui/icons-material/MoreHorizOutlined';
-import Box from '@mui/material/Box';
-import Button from '@mui/material/Button';
-import Collapse from '@mui/material/Collapse';
-import Divider from '@mui/material/Divider';
-import Drawer from '@mui/material/Drawer';
-import IconButton from '@mui/material/IconButton';
-import List from '@mui/material/List';
-import ListItemButton from '@mui/material/ListItemButton';
-import ListItemIcon from '@mui/material/ListItemIcon';
-import ListItemText from '@mui/material/ListItemText';
-import Menu from '@mui/material/Menu';
-import MenuItem from '@mui/material/MenuItem';
-import { alpha } from '@mui/material/styles';
-import { Link } from '@tanstack/react-router';
-import { type RefObject, useState } from 'react';
-import { useTranslation } from 'react-i18next';
-import { type BookmarkNoticeType, ReaderBookmarksList } from './ReaderBookmarks';
-import { MORE_NAV_ITEMS, NAV_ITEMS } from './navItems';
+import BookmarkBorderOutlinedIcon from "@mui/icons-material/BookmarkBorderOutlined";
+import FeedbackOutlinedIcon from "@mui/icons-material/FeedbackOutlined";
+import MenuIcon from "@mui/icons-material/Menu";
+import MoreHorizOutlinedIcon from "@mui/icons-material/MoreHorizOutlined";
+import Box from "@mui/material/Box";
+import Button from "@mui/material/Button";
+import Collapse from "@mui/material/Collapse";
+import Divider from "@mui/material/Divider";
+import Drawer from "@mui/material/Drawer";
+import IconButton from "@mui/material/IconButton";
+import List from "@mui/material/List";
+import ListItemButton from "@mui/material/ListItemButton";
+import ListItemIcon from "@mui/material/ListItemIcon";
+import ListItemText from "@mui/material/ListItemText";
+import Menu from "@mui/material/Menu";
+import MenuItem from "@mui/material/MenuItem";
+import { alpha } from "@mui/material/styles";
+import { Link } from "@tanstack/react-router";
+import { type RefObject, useState } from "react";
+import { useTranslation } from "react-i18next";
+import { type BookmarkNoticeType, ReaderBookmarksList } from "./ReaderBookmarks";
+import { MORE_NAV_ITEMS, NAV_ITEMS } from "./navItems";
 
 export function AppNav({
   bookId,
@@ -97,7 +97,7 @@ export function AppNav({
                   <ListItemIcon>
                     <BookmarkBorderOutlinedIcon />
                   </ListItemIcon>
-                  <ListItemText primary={t('nav.bookmarks')} />
+                  <ListItemText primary={t("nav.bookmarks")} />
                 </ListItemButton>
                 <Collapse in={drawerBookmarksOpen} timeout="auto" unmountOnExit>
                   <ReaderBookmarksList
@@ -115,7 +115,7 @@ export function AppNav({
               <ListItemIcon>
                 <MoreHorizOutlinedIcon />
               </ListItemIcon>
-              <ListItemText primary={t('nav.more')} />
+              <ListItemText primary={t("nav.more")} />
             </ListItemButton>
             <Collapse in={drawerMoreOpen} timeout="auto" unmountOnExit>
               <List dense disablePadding>
@@ -142,7 +142,7 @@ export function AppNav({
                   <ListItemIcon>
                     <FeedbackOutlinedIcon fontSize="small" />
                   </ListItemIcon>
-                  <ListItemText primary={t('nav.feedback')} />
+                  <ListItemText primary={t("nav.feedback")} />
                 </ListItemButton>
               </List>
             </Collapse>
@@ -157,7 +157,7 @@ export function AppNav({
         <IconButton
           color="inherit"
           data-testid="nav-menu-toggle"
-          aria-label={t('nav.openMenu')}
+          aria-label={t("nav.openMenu")}
           onClick={() => setDrawerOpen((open) => !open)}
         >
           <MenuIcon />
@@ -170,16 +170,16 @@ export function AppNav({
         data-testid="desktop-nav"
         aria-hidden={compactNav || undefined}
         sx={{
-          display: 'flex',
-          flexWrap: 'nowrap',
-          alignItems: 'center',
+          display: "flex",
+          flexWrap: "nowrap",
+          alignItems: "center",
           gap: 0.5,
-          whiteSpace: 'nowrap',
+          whiteSpace: "nowrap",
           ...(compactNav
             ? {
-                position: 'absolute',
-                visibility: 'hidden',
-                pointerEvents: 'none',
+                position: "absolute",
+                visibility: "hidden",
+                pointerEvents: "none",
               }
             : {}),
         }}
@@ -204,13 +204,13 @@ export function AppNav({
                 theme.palette.primary.contrastText,
                 bookmarkAnchor ? 0.22 : 0.1,
               ),
-              '&:hover': {
+              "&:hover": {
                 borderColor: alpha(theme.palette.primary.contrastText, 0.92),
                 backgroundColor: alpha(theme.palette.primary.contrastText, 0.2),
               },
             })}
           >
-            {t('nav.bookmarks')}
+            {t("nav.bookmarks")}
           </Button>
         ) : null}
         {NAV_ITEMS.map((item) => (
@@ -230,14 +230,14 @@ export function AppNav({
           color="inherit"
           startIcon={<MoreHorizOutlinedIcon />}
           data-testid="nav-more-toggle"
-          aria-label={t('nav.more')}
+          aria-label={t("nav.more")}
           tabIndex={compactNav ? -1 : undefined}
           onClick={(event) => setMoreAnchor(event.currentTarget)}
           sx={{
             opacity: MORE_NAV_ITEMS.some((item) => pathname === item.to) ? 1 : 0.85,
           }}
         >
-          {t('nav.more')}
+          {t("nav.more")}
         </Button>
       </Box>
 
@@ -265,7 +265,7 @@ export function AppNav({
           <ListItemIcon>
             <FeedbackOutlinedIcon fontSize="small" />
           </ListItemIcon>
-          {t('nav.feedback')}
+          {t("nav.feedback")}
         </MenuItem>
       </Menu>
     </>
