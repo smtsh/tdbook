@@ -13,11 +13,11 @@ public/how-to-write-config-file.md(.zh.md)  Config Guide content (fetched + mark
 public/icons/         PWA icons (192 / 512 / maskable)
 vite.config.ts        React + pdfjsAssetsPlugin (/pdfjs/**) + VitePWA
 src/
-  main.tsx            app bootstrap (router + MUI theme + i18n + SW register + spa update notice)
+  main.tsx            app bootstrap (router + MUI theme + i18n + SW register)
   theme.ts            MUI theme (primary #3D5A80)
   router/             TanStack code route tree
   routes/             page components (Home, Books, Reader, Settings, Logs, …)
-  components/         AppShell (brand + breadcrumb left / nav right + bookmark notice + Outlet), AppNav (desktop/drawer/More), FeedbackConfirmDialog, ChunkErrorBoundary (stale-chunk recover → spa-update-notice), ConfigJsonSample (annotated configs.json on Home), ReaderBookmarks (menu/list shell), BookmarkRows, BookmarkEditDialog, ReaderPager, PdfMarginTightenControl, FormatReaderPane, formatPanes, formatTraits, Epub/Pdf panes
+  components/         AppShell (brand + breadcrumb left / nav right + bookmark notice + Outlet), AppNav (desktop/drawer/More), FeedbackConfirmDialog, ConfigJsonSample (annotated configs.json on Home), ReaderBookmarks (menu/list shell), BookmarkRows, BookmarkEditDialog, ReaderPager, PdfMarginTightenControl, FormatReaderPane, formatPanes, formatTraits, Epub/Pdf panes
   stores/             Zustand (locale, settings, books list, bookmarks, recent reads, PDF margin tighten)
   hooks/              useBookSession (open book) + useBookReader (page view) + useReaderSwipe (touch paging) + useReaderBookmarks + useCompactNav
   lib/
@@ -52,7 +52,6 @@ src/
     recentReadStorage.ts  recent-reads JSON in localStorage (load with strict validation / store)
     locale.ts         UI locale preference (en/zh, default en)
     reportFailure.ts  console.error for failures (TdLog is separate)
-    spaUpdateNotice.ts  thin wrapper: load hosted spa-update-notice, install/handle/isChunkError only
     pwaManifest.ts    web app manifest fields for vite-plugin-pwa
   i18n/               i18next setup + en/zh message catalogs
   test/setup.ts       Vitest setup (fake-indexeddb / Blob polyfill)
